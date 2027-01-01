@@ -1,167 +1,179 @@
 # Reciclaki
 
-O Reciclaki é um sistema de coleta seletiva e reciclagem para Belo Horizonte. Ele ajuda os moradores a descartar o lixo reciclável do jeito certo: o cidadão encontra no mapa os pontos de coleta que aceitam cada material, registra o descarte, ganha pontos pelo peso entregue e troca esses pontos por recompensas.
+**Português** · [English](README.en.md)
 
-O sistema também reúne o módulo Cidadão em Ação, em que o cidadão faz denúncias de lixo acumulado e sugere novos pontos de coleta, que outros usuários podem apoiar. Catadores registram o que entregam nos pontos, cooperativas fazem os recolhimentos, gestores da prefeitura acompanham denúncias e moderam sugestões, e um painel de transparência mostra os números da cidade.
+Coleta seletiva em Belo Horizonte: o cidadão encontra no mapa onde descartar cada material, registra o descarte, ganha pontos e troca por recompensas. A cidade acompanha denúncias, recolhimentos e números em um painel público.
 
-## Sobre este repositório
+[![CI](https://github.com/maria-brito15/reciclaki/actions/workflows/ci.yml/badge.svg)](https://github.com/maria-brito15/reciclaki/actions/workflows/ci.yml)
+![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![MongoDB 7](https://img.shields.io/badge/MongoDB-7-47A248?logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
-Cópia pública do código da aplicação, sem a documentação acadêmica e sem o histórico do repositório original. Pessoas, CPFs, e-mails, telefones e organizações dos dados de exemplo são fictícios.
+> Projeto acadêmico desenvolvido por uma equipe de sete estudantes. Esta é uma cópia pública só do código, sem a documentação da disciplina e sem o histórico original. Pessoas, documentos e contatos dos dados de exemplo são fictícios.
 
-O Reciclaki foi desenvolvido por uma equipe de sete estudantes em um projeto acadêmico.
+![Página inicial do Reciclaki, mapa e painel de transparência no celular](docs/telas.webp)
+
+## Sumário
+
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como executar](#como-executar)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Perfis de acesso](#perfis-de-acesso)
+- [Decisões de implementação](#decisões-de-implementação)
+- [Segurança](#segurança)
+- [Testes](#testes)
+- [Licença](#licença)
 
 ## Funcionalidades
 
-| Requisito | Descrição |
-| --- | --- |
-| RF-01 | Cadastro, autenticação e edição de perfil de cidadãos e catadores |
-| RF-02 | Mapa dos pontos de coleta, com detalhes de cada ponto, e cadastro e edição de pontos pelo gestor |
-| RF-03 | Busca de pontos de coleta por material, por texto ou pelo catálogo de materiais |
-| RF-04 | Registro de descarte, com cálculo de pontos pelo peso entregue |
-| RF-05A | Catálogo de recompensas e resgate com os pontos acumulados |
-| RF-05B | Validação pelo gestor do código de resgate apresentado pelo cidadão |
-| RF-06 | Denúncia cidadã de lixo acumulado, com foto, localização e protocolo de acompanhamento |
-| RF-07 | Sugestão de novos pontos de coleta |
-| RF-08 | Registro de entrega do catador nos pontos de coleta, com foto obrigatória |
-| RF-09A / RF-09B | Gestão de denúncias pelo gestor e linha do tempo da situação de cada denúncia |
-| RF-10A | Apoios a sugestões de pontos e selo de demanda popular |
-| RF-10B | Moderação das sugestões de pontos pelo gestor |
-| RF-11 | Painel público de transparência com os números da cidade |
-| RF-12 | Recolhimento de materiais pelas cooperativas e acompanhamento da ocupação dos pontos |
+- Mapa dos pontos de coleta, com busca por material e detalhes de cada ponto
+- Registro de descarte, com pontos calculados pelo peso
+- Catálogo de recompensas, resgate com código e validação pelo gestor
+- Denúncia de lixo acumulado, com foto, localização e protocolo de acompanhamento
+- Sugestão de novos pontos, com apoios e selo de demanda popular
+- Entrega do catador, com foto obrigatória
+- Recolhimento pelas cooperativas e ocupação de cada ponto
+- Área do gestor para denúncias, sugestões, pontos, resgates e recolhimentos
+- Painel público de transparência com os números da cidade
+- Aplicativo instalável, com mapa e telas públicas disponíveis sem internet
 
-### No celular
+## Tecnologias
 
-O Reciclaki é um aplicativo web instalável (PWA). No Android e no computador, o próprio site oferece a instalação; no iPhone, ele mostra o caminho pelo menu Compartilhar. Sem internet, o mapa e as telas públicas abrem com os últimos dados vistos. Telas de conta nunca ficam guardadas no aparelho.
+| Camada | Escolha |
+|---|---|
+| Framework | Next.js 15 (App Router) e React 19 |
+| Linguagem | TypeScript |
+| Estilos | CSS próprio, com design tokens |
+| Dados na interface | TanStack Query e React Hook Form |
+| Banco de dados | MongoDB 7, acessado pelo [RESTHeart](https://restheart.org/) |
+| Autenticação | JWT (jose) em cookie `httpOnly` e bcrypt |
+| Validação | Zod 4 |
+| Mapas | Leaflet e OpenStreetMap |
+| Imagens | Vercel Blob |
+| Testes | Vitest, Testing Library e Playwright com axe-core |
+| Infraestrutura | Docker Compose e GitHub Actions |
 
-### Perfis de acesso
+## Como executar
 
-| Perfil | Acesso |
-| --- | --- |
-| Visitante | Página inicial, mapa, busca de materiais, detalhes dos pontos, painel de transparência e página sobre |
-| Cidadão (`CIDADAO`) | Perfil, descartes, resgates, denúncias e sugestões |
-| Catador (`CATADOR`) | Tudo o que o cidadão acessa e o registro de entregas (`/catador/entrega`) |
-| Gestor (`GESTOR`) | Área `/gestor`: denúncias, sugestões, pontos de coleta, validação de resgates, recolhimentos e ocupação dos pontos |
-
-Cidadãos e catadores criam a conta pela tela de cadastro. O perfil de gestor só é criado pelo script `criar-gestor` (veja abaixo).
-
-## Estrutura do Repositório
-
-| Diretório | Conteúdo |
-| --- | --- |
-| `src/app/` | Páginas e rotas de API (Next.js App Router) |
-| `src/components/` | Componentes React, organizados por funcionalidade |
-| `src/services/` | Regras de negócio e acesso aos dados |
-| `src/models/` | Modelos das coleções do banco |
-| `src/schemas/` | Validação de entrada com Zod |
-| `src/hooks/` | Hooks React de consulta às APIs (TanStack Query) |
-| `src/lib/` | Utilitários: autenticação, cliente do RESTHeart, configuração, upload etc. |
-| `data/database_model.json` | Modelo do banco e dados iniciais usados pelo seed |
-| `scripts/` | Scripts de seed e de criação de gestor |
-| `e2e/` | Testes end-to-end (Playwright) |
-| `screenshots/` | Capturas de tela da aplicação em desktop (1360 px) e celular (390 px) |
-
-## Instruções de Utilização
-
-### Tecnologias
-
-* [Next.js 15](https://nextjs.org/) (App Router), React 19 e TypeScript
-* CSS próprio com design tokens (`src/styles/`), React Hook Form, Zod e TanStack Query
-* Leaflet / React-Leaflet para os mapas
-* [RESTHeart](https://restheart.org/) sobre MongoDB 7 como camada de persistência
-* JWT (`jose`) e `bcryptjs` para autenticação
-* Vercel Blob para armazenamento de imagens
-* Vitest, Testing Library e Playwright (com `axe-core` para acessibilidade) para testes
-
-### Pré-requisitos
-
-* [Node.js](https://nodejs.org/) 22 ou superior (versão sugerida em `.nvmrc`)
-* [pnpm](https://pnpm.io/) 9 (`corepack enable` ou `npm install -g pnpm`)
-* [Docker](https://www.docker.com/) e Docker Compose, para executar o banco de dados
-
-### Instalação
+É preciso ter Node.js 22+, pnpm 9 e Docker.
 
 ```bash
+git clone https://github.com/maria-brito15/reciclaki.git
+cd reciclaki
 pnpm install
+cp .env.example .env         # preencha JWT_SECRET e SEED_SENHA
+docker compose up -d --wait  # MongoDB e RESTHeart
+pnpm seed                    # dados de exemplo
+pnpm dev                     # http://localhost:3000
 ```
 
-### Configuração do ambiente
+Se o `pnpm seed` não conseguir conectar, espere o RESTHeart responder em `http://localhost:8080/ping`.
 
-Copie o arquivo de exemplo e preencha as variáveis:
+### Contas de demonstração
 
-```bash
-cp .env.example .env.local
-```
-
-| Variável | Descrição |
-| --- | --- |
-| `RESTHEART_URL` | URL do RESTHeart (padrão: `http://localhost:8080`) |
-| `RESTHEART_USERNAME` / `RESTHEART_PASSWORD` | Credenciais de acesso ao RESTHeart (no Docker local: `admin` / `secret`) |
-| `RESTHEART_DATABASE` | Nome do banco de dados utilizado (padrão: `reciclaki`). Para rodar os testes, o nome precisa terminar em `_test` |
-| `RESTHEART_TIMEOUT_MS` | Tempo limite das requisições ao banco, em ms (padrão: `10000`) |
-| `JWT_SECRET` | **Obrigatória.** Segredo usado para assinar os tokens de sessão. Deve ter 32 caracteres ou mais |
-| `BLOB_READ_WRITE_TOKEN` | Token do Vercel Blob, usado no envio de imagens. Obrigatório em produção |
-| `SEED_SENHA` | Senha atribuída aos usuários criados pelo script de seed |
-| `LIMITE_DEMANDA_POPULAR` | Número de apoios para uma sugestão ser considerada popular (padrão: `15`) |
-| `PESO_MAXIMO_ITEM_KG` | Peso máximo permitido por item de descarte, em kg (padrão: `200`) |
-
-Em desenvolvimento, se `BLOB_READ_WRITE_TOKEN` estiver vazio, as imagens são salvas na pasta local `.uploads/`. As imagens aceitas são jpeg, png ou webp, com até 4 MB.
-
-### Banco de dados
-
-Suba o MongoDB e o RESTHeart com Docker Compose:
-
-```bash
-docker compose up -d
-```
-
-O RESTHeart ficará disponível em `http://localhost:8080` (responde em `/ping` quando estiver pronto). Em seguida, popule o banco com dados iniciais:
-
-```bash
-pnpm seed          # carga inicial de dados
-pnpm seed:reset    # limpa e recarrega os dados
-pnpm seed:volume   # carga inicial com um volume maior de dados de exemplo
-```
-
-O seed cria as contas abaixo. A senha de todas é o valor de `SEED_SENHA`.
+A senha de todas é o valor de `SEED_SENHA`.
 
 | Perfil | E-mail |
-| --- | --- |
+|---|---|
 | Cidadão | `rosana.lima@exemplo.com` |
 | Catador | `fatima.souza@exemplo.com` |
 | Gestor | `ana.lopes@slu.exemplo.gov.br` |
 
-Para criar outro usuário gestor (perfil da prefeitura):
+Contas de gestor não são criadas pelo cadastro público. Para criar outra:
 
 ```bash
 pnpm criar-gestor --nome "Nome" --cpf "000.000.000-00" --email "gestor@exemplo.com" --telefone "(31) 90000-0000" --senha "sua-senha"
 ```
 
-### Execução
+### Variáveis de ambiente
 
-```bash
-pnpm dev      # ambiente de desenvolvimento em http://localhost:3000
+| Variável | Descrição |
+|---|---|
+| `RESTHEART_URL` | Endereço do RESTHeart |
+| `RESTHEART_USERNAME`, `RESTHEART_PASSWORD` | Credenciais do RESTHeart (`admin` e `secret` no Docker local) |
+| `RESTHEART_DATABASE` | Nome do banco |
+| `RESTHEART_TIMEOUT_MS` | Tempo limite das consultas, em ms |
+| `JWT_SECRET` | Segredo das sessões, com 32 caracteres ou mais. Obrigatória |
+| `BLOB_READ_WRITE_TOKEN` | Envio de fotos para o Vercel Blob. Sem ela, em desenvolvimento, as fotos ficam em `.uploads/` |
+| `SEED_SENHA` | Senha das contas de demonstração |
+| `LIMITE_DEMANDA_POPULAR` | Apoios para uma sugestão ganhar o selo |
+| `PESO_MAXIMO_ITEM_KG` | Peso máximo por item de descarte |
+
+### Scripts
+
+| Comando | O que faz |
+|---|---|
+| `pnpm build` | Gera a versão de produção |
+| `pnpm start` | Inicia a versão de produção |
+| `pnpm lint` | Executa o ESLint |
+| `pnpm typecheck` | Confere os tipos |
+| `pnpm format` | Formata o código com o Prettier |
+| `pnpm seed:reset` | Apaga e recria os dados de exemplo |
+| `pnpm seed:volume` | Cria um volume maior de dados |
+
+## Estrutura do projeto
+
+```
+src/
+├── app/            # páginas e rotas da API
+├── components/     # componentes, por funcionalidade
+├── services/       # regras de negócio
+├── models/         # coleções do banco
+├── schemas/        # validação de entrada
+├── hooks/          # consultas às rotas da API
+├── lib/            # autenticação, cliente do RESTHeart, upload e utilitários
+└── styles/         # tokens e estilos
+data/               # modelo do banco e dados de exemplo
+scripts/            # seed e criação de gestor
+e2e/                # testes de ponta a ponta
+public/             # ícones, service worker e imagens da ajuda
 ```
 
-Para gerar e executar a versão de produção:
+## Perfis de acesso
+
+| Perfil | Acesso |
+|---|---|
+| Visitante | Mapa, busca de materiais, pontos de coleta e painel de transparência |
+| Cidadão (`CIDADAO`) | Descartes, resgates, denúncias, sugestões e perfil |
+| Catador (`CATADOR`) | O mesmo do cidadão, mais o registro de entregas |
+| Gestor (`GESTOR`) | Área `/gestor`: denúncias, sugestões, pontos, resgates, recolhimentos e ocupação |
+
+## Decisões de implementação
+
+- **Rotas finas.** As rotas validam a entrada e o perfil. As regras ficam em `services/`.
+- **Um schema para os dois lados.** O formulário e a API validam com o mesmo schema do Zod.
+- **Transações no que envolve saldo e estoque.** Pontos, resgates e ocupação mudam juntos ou não mudam.
+- **Celular primeiro.** A navegação fica ao alcance do polegar, e as telas de conta nunca ficam guardadas no aparelho.
+
+## Segurança
+
+- Senhas protegidas com bcrypt e sessão em cookie `httpOnly`
+- Perfil conferido em cada rota protegida, e origem conferida em toda alteração
+- Limite de tentativas de login
+- Senha atual exigida para trocar a senha
+- Conteúdo das fotos conferido, além da extensão
+
+## Testes
+
+Os testes apagam os dados do banco que usam. Por segurança, só aceitam um banco local com nome terminado em `_test`, como o do `.env.example`.
 
 ```bash
-pnpm build
-pnpm start
+pnpm test   # unitários e de integração, com MongoDB real
+pnpm e2e    # ponta a ponta, no celular e no computador
 ```
 
-### Testes e qualidade de código
-
-```bash
-pnpm test         # testes unitários e de integração (Vitest)
-pnpm test:watch   # testes unitários em modo observação
-pnpm e2e          # testes end-to-end (Playwright, desktop e mobile)
-pnpm lint         # análise estática (ESLint)
-pnpm typecheck    # verificação de tipos (TypeScript)
-pnpm format       # formatação (Prettier)
-```
-
-Os testes usam o banco configurado no `.env`, então o banco precisa estar em execução. Os testes de serviço apagam os dados do seed. Execute `pnpm seed:reset` antes de rodar os testes end-to-end.
+Rode `pnpm seed:reset` antes dos testes de ponta a ponta.
 
 ## Licença
 
-[Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](LICENSE). Ao reutilizar, dê crédito à equipe do Reciclaki e diga se fez alterações.
+[CC BY 4.0](LICENSE). Ao reutilizar, dê crédito à equipe do Reciclaki e diga se fez alterações.
+
+---
+
+Publicado por [Maria Brito](https://dudabrito.netlify.app/), integrante da equipe
+
+Se este projeto te ajudou, [me paga um café no Ko-fi](https://ko-fi.com/dudapbrt) ☕
