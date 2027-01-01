@@ -12,6 +12,8 @@ Coleta seletiva em Belo Horizonte: o cidadão encontra no mapa onde descartar ca
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
+**Demo:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
+
 > Projeto acadêmico desenvolvido por uma equipe de sete estudantes. Esta é uma cópia pública só do código, sem a documentação da disciplina e sem o histórico original. Pessoas, documentos e contatos dos dados de exemplo são fictícios.
 
 ![Página inicial do Reciclaki, mapa e painel de transparência no celular](docs/telas.webp)

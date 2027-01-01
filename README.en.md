@@ -12,6 +12,8 @@ Selective waste collection in Belo Horizonte, Brazil: citizens find on a map whe
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
+**Demo:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
+
 > Academic project built by a team of seven students. This is a public, code-only copy, without the course documentation or the original history. People, documents and contacts in the sample data are fictional.
 
 ![Reciclaki home page, with the map and the transparency dashboard on a phone](docs/telas.webp)
