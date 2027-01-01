@@ -1,15 +1,15 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
+import { Marca } from '@/components/comum/Marca';
 import { LinkBotao } from '@/components/ui/link-botao';
 import { useMe } from '@/hooks/useMe';
 
 const LINKS = [
-  { href: '/#como-funciona', rotulo: 'Como funciona' },
-  { href: '/#para-quem', rotulo: 'Para quem' },
-  { href: '/painel', rotulo: 'Transparência' },
+  { href: '/mapa', rotulo: 'Mapa' },
+  { href: '/recompensas', rotulo: 'Recompensas' },
+  { href: '/painel', rotulo: 'Painel da cidade' },
   { href: '/sobre', rotulo: 'Sobre' },
 ];
 
@@ -21,10 +21,7 @@ export function CabecalhoSite() {
   return (
     <header className="rk-site-header">
       <div className="rk-container rk-site-header__interno">
-        <Link href="/" className="rk-brand" aria-label="Reciclaki — página inicial">
-          <Image src="/logo-reciclaki-simbolo.png" alt="" width={32} height={37} priority unoptimized />
-          <span className="rk-brand-title">Reciclaki</span>
-        </Link>
+        <Marca />
 
         <nav className="rk-site-nav" aria-label="Institucional">
           {LINKS.map((l) => (
@@ -36,7 +33,7 @@ export function CabecalhoSite() {
 
         <div className="rk-site-header__acoes">
           {isPending ? null : usuario ? (
-            <LinkBotao variante="laranja" href={destinoApp}>
+            <LinkBotao variante="tinta" href={destinoApp}>
               Abrir o app
             </LinkBotao>
           ) : (
@@ -44,7 +41,7 @@ export function CabecalhoSite() {
               <LinkBotao variante="contorno" href="/entrar" className="rk-site-header__entrar">
                 Entrar
               </LinkBotao>
-              <LinkBotao variante="laranja" href="/cadastrar">
+              <LinkBotao variante="tinta" href="/cadastrar">
                 Cadastrar
               </LinkBotao>
             </>
@@ -60,7 +57,7 @@ export function CabecalhoSite() {
                   {l.rotulo}
                 </Link>
               ))}
-              <Link href="/mapa">Mapa de pontos</Link>
+              <Link href="/materiais">Onde descartar</Link>
             </nav>
           </details>
         </div>

@@ -1,3 +1,4 @@
+import { Lixeira, nomeDaCor } from '@/components/comum/Lixeira';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { formatarPontos } from '@/lib/formatadores';
@@ -6,38 +7,17 @@ import { ItemPonto } from './ItemPonto';
 
 export const SEM_LOCAL_ATIVO = 'Não encontramos local ativo para este material';
 
-const NOMES_DA_COR: Record<string, string> = {
-  AZUL: 'azul',
-  VERMELHO: 'vermelha',
-  VERMELHA: 'vermelha',
-  VERDE: 'verde',
-  AMARELO: 'amarela',
-  AMARELA: 'amarela',
-  MARROM: 'marrom',
-  LARANJA: 'laranja',
-  PRETO: 'preta',
-  PRETA: 'preta',
-  BRANCO: 'branca',
-  BRANCA: 'branca',
-  ROXO: 'roxa',
-  ROXA: 'roxa',
-  CINZA: 'cinza',
-};
-
-function nomeDaCor(corLixeira: string): string {
-  return NOMES_DA_COR[corLixeira] ?? corLixeira.toLowerCase();
-}
-
 export function CartaoMaterial({ material }: { material: MaterialComPontos }) {
   const { pontos } = material;
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="rk-material__topo">
+        <Lixeira cor={material.corLixeira} tamanho={56} />
         <div>
           <h2 className="rk-card-title">{material.nome}</h2>
           <div className="rk-acoes">
-            <Badge variante="info">Lixeira {nomeDaCor(material.corLixeira)}</Badge>
+            <Badge variante="neutro">Lixeira {nomeDaCor(material.corLixeira)}</Badge>
             <Badge variante="neutro">
               {formatarPontos(material.pontosPorQuilo)}{' '}
               {material.pontosPorQuilo === 1 ? 'ponto' : 'pontos'} por kg

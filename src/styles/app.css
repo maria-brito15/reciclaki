@@ -7,7 +7,7 @@
 }
 
 .rk-page-header h1 {
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -36,13 +36,13 @@
 }
 
 .rk-main h2 {
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.02em;
 }
 
 /* Botões */
 .rk-btn {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   transition:
     background-color var(--motion-fast) var(--ease),
     border-color var(--motion-fast) var(--ease),
@@ -56,14 +56,36 @@
 
 /* O link do estado vazio tem a mesma cara dos botões. */
 .rk-empty-state a:not(.rk-btn) {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
 }
 
 /* Navegação */
 .rk-topbar,
 .rk-site-header {
-  border-bottom-color: transparent;
-  backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom: 0;
+  backdrop-filter: none;
+}
+
+.rk-topbar__interno,
+.rk-site-header__interno {
+  box-sizing: border-box;
+  padding-bottom: 5px;
+}
+
+/* As quatro cores das lixeiras fecham o topo de todas as telas. */
+.rk-topbar::after,
+.rk-site-header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--lixeira-azul) 25%,
+    var(--lixeira-vermelho) 25% 50%,
+    var(--lixeira-amarelo) 50% 75%,
+    var(--lixeira-verde) 75%
+  );
 }
 
 .rk-topbar {
@@ -81,18 +103,17 @@
 
 .rk-sidenav__link,
 .rk-sidenav__alternar {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
 }
 
 .rk-sidenav__link[aria-current='page'] {
-  background-color: var(--color-brand-800);
+  background-color: var(--color-text);
   color: var(--color-on-brand);
   box-shadow: none;
 }
 
 .rk-bottomnav {
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px) saturate(1.6);
+  background-color: var(--color-surface);
 }
 
 .rk-bottomnav__link {
@@ -135,7 +156,12 @@
 }
 
 .rk-stats-card[data-destaque] {
-  background-color: var(--color-accent-100);
+  border-color: var(--color-accent-500);
+  background-color: var(--color-accent-500);
+}
+
+.rk-stats-card[data-destaque] dt {
+  color: var(--color-text);
 }
 
 .rk-stats-grid dd {
@@ -145,8 +171,8 @@
 }
 
 .rk-saldo-card {
-  border-radius: var(--radius-2xl);
-  background-color: var(--color-brand-900);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-brand-700);
   box-shadow: none;
 }
 
@@ -182,7 +208,8 @@
 
 .rk-busca__entrada .rk-input {
   min-height: 56px;
-  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-md);
   padding-left: 48px;
 }
 
@@ -440,4 +467,36 @@
   from {
     transform: translateY(100%);
   }
+}
+
+/* Lixeira colorida ao lado do nome do material */
+.rk-lixeira {
+  flex: none;
+}
+
+/* Sem contorno, a lixeira branca sumiria no fundo. */
+.rk-lixeira path {
+  stroke: rgba(20, 32, 58, 0.2);
+  stroke-width: 0.5;
+}
+
+.rk-chip {
+  gap: var(--space-2);
+}
+
+.rk-chip[aria-pressed='true'] {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.rk-material__topo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.rk-material__topo .rk-card-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.625rem;
+  line-height: 1.05;
 }

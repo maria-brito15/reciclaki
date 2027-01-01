@@ -19,7 +19,8 @@ export function NumerosAoVivo() {
   ];
 
   return (
-    <section className="rk-container rk-numeros" aria-label="Números da cidade">
+    <section className="rk-numeros" aria-label="Números da cidade">
+      <div className="rk-container">
       <dl className="rk-numeros__grade">
         {itens.map((i) => (
           <div key={i.rotulo} className="rk-numeros__item">
@@ -38,6 +39,7 @@ export function NumerosAoVivo() {
           ? 'Não foi possível carregar os números agora. Atualize a página para tentar de novo.'
           : 'Dados reais e anônimos do painel. Descartes e recolhimentos são etapas diferentes e nunca são somados.'}
       </p>
+      </div>
     </section>
   );
 }

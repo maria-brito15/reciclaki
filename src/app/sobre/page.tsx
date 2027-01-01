@@ -1,6 +1,5 @@
 // src/app/sobre/page.tsx
 import type { Metadata } from 'next';
-import { ArrowRight, Database, Layers, Map, Users } from 'lucide-react';
 import { LinkBotao } from '@/components/ui/link-botao';
 
 export const metadata: Metadata = {
@@ -26,10 +25,10 @@ const PRINCIPIOS = [
 ];
 
 const TECNOLOGIA = [
-  { Icone: Layers, titulo: 'Aplicação', texto: 'Next.js (App Router) e TypeScript em modo estrito, com front e API no mesmo repositório.' },
-  { Icone: Database, titulo: 'Dados', texto: 'MongoDB Atlas com transações, Mongoose e validação com Zod em toda entrada.' },
-  { Icone: Map, titulo: 'Mapa', texto: 'Leaflet com OpenStreetMap, sem chave de API, e rota pelo Google Maps.' },
-  { Icone: Users, titulo: 'Qualidade', texto: 'Testes com Vitest e Playwright, ESLint e integração contínua em todo pull request.' },
+  { titulo: 'Aplicação', texto: 'Next.js (App Router) e TypeScript em modo estrito, com front e API no mesmo repositório.' },
+  { titulo: 'Dados', texto: 'MongoDB Atlas com transações, Mongoose e validação com Zod em toda entrada.' },
+  { titulo: 'Mapa', texto: 'Leaflet com OpenStreetMap, sem chave de API, e rota pelo Google Maps.' },
+  { titulo: 'Qualidade', texto: 'Testes com Vitest e Playwright, ESLint e integração contínua em todo pull request.' },
 ];
 
 const FUTURO = [
@@ -52,12 +51,9 @@ const FAQ = [
 export default function PaginaSobre() {
   return (
     <>
-      <section className="rk-lp-hero rk-lp-hero--curto" aria-labelledby="t-sobre">
-        <div className="rk-container rk-lp-hero__texto rk-lp-hero__texto--centro">
-          <span className="rk-selo">Sobre o projeto</span>
-          <h1 id="t-sobre">
-            Reciclar deve ser fácil, <span>e a cidade deve poder conferir.</span>
-          </h1>
+      <section className="rk-sobre-abre" aria-labelledby="t-sobre">
+        <div className="rk-container">
+          <h1 id="t-sobre">Reciclar deve ser fácil, e a cidade deve poder conferir.</h1>
           <p>
             O Reciclaki conecta quem descarta, quem coleta e quem gerencia, com regras claras e dados
             abertos ao público.
@@ -65,8 +61,8 @@ export default function PaginaSobre() {
         </div>
       </section>
 
-      <section className="rk-container rk-numeros" aria-label="O projeto em números">
-        <dl className="rk-numeros__grade">
+      <section className="rk-numeros" aria-label="O projeto em números">
+        <dl className="rk-container rk-numeros__grade">
           {NUMEROS.map((n) => (
             <div key={n.rotulo} className="rk-numeros__item">
               <dd>{n.valor}</dd>
@@ -79,7 +75,6 @@ export default function PaginaSobre() {
       <section className="rk-secao" aria-labelledby="t-problema">
         <div className="rk-container rk-duas-colunas">
           <div>
-            <span className="rk-secao__sobretitulo">O problema</span>
             <h2 id="t-problema">Faltava um caminho simples entre o material e o ponto certo</h2>
           </div>
           <div className="rk-prosa">
@@ -100,7 +95,6 @@ export default function PaginaSobre() {
       <section className="rk-secao rk-secao--suave" aria-labelledby="t-nasceu">
         <div className="rk-container rk-duas-colunas">
           <div>
-            <span className="rk-secao__sobretitulo">Como nasceu</span>
             <h2 id="t-nasceu">Ouvir antes de construir</h2>
           </div>
           <div className="rk-prosa">
@@ -121,10 +115,7 @@ export default function PaginaSobre() {
 
       <section id="principios" className="rk-secao" aria-labelledby="t-princ">
         <div className="rk-container">
-          <header className="rk-secao__cab">
-            <span className="rk-secao__sobretitulo">Princípios</span>
-            <h2 id="t-princ">Decisões que guiam o sistema</h2>
-          </header>
+          <h2 id="t-princ">Decisões que guiam o sistema</h2>
           <div className="rk-principios rk-principios--tres">
             {PRINCIPIOS.map(([titulo, texto]) => (
               <div key={titulo} className="rk-principio">
@@ -138,14 +129,10 @@ export default function PaginaSobre() {
 
       <section className="rk-secao rk-secao--suave" aria-labelledby="t-tec">
         <div className="rk-container">
-          <header className="rk-secao__cab">
-            <span className="rk-secao__sobretitulo">Tecnologia</span>
-            <h2 id="t-tec">Uma stack só, do banco à tela</h2>
-          </header>
+          <h2 id="t-tec">Uma stack só, do banco à tela</h2>
           <div className="rk-principios">
-            {TECNOLOGIA.map(({ Icone, titulo, texto }) => (
+            {TECNOLOGIA.map(({ titulo, texto }) => (
               <div key={titulo} className="rk-principio">
-                <Icone size={26} aria-hidden="true" />
                 <h3>{titulo}</h3>
                 <p>{texto}</p>
               </div>
@@ -157,7 +144,6 @@ export default function PaginaSobre() {
       <section className="rk-secao" aria-labelledby="t-equipe">
         <div className="rk-container rk-duas-colunas">
           <div>
-            <span className="rk-secao__sobretitulo">Equipe e método</span>
             <h2 id="t-equipe">Sete desenvolvedores, dois sprints</h2>
             <p>
               Cada pessoa cuida de requisitos inteiros, do banco à tela, com Kanban, revisão em todo
@@ -177,10 +163,7 @@ export default function PaginaSobre() {
 
       <section id="perguntas" className="rk-secao rk-secao--suave" aria-labelledby="t-faq">
         <div className="rk-container rk-container--estreito">
-          <header className="rk-secao__cab">
-            <span className="rk-secao__sobretitulo">Perguntas frequentes</span>
-            <h2 id="t-faq">Tire suas dúvidas</h2>
-          </header>
+          <h2 id="t-faq">Tire suas dúvidas</h2>
           <div className="rk-faq">
             {FAQ.map(([pergunta, resposta]) => (
               <details key={pergunta}>
@@ -192,16 +175,18 @@ export default function PaginaSobre() {
         </div>
       </section>
 
-      <section className="rk-container" aria-labelledby="t-cta-sobre">
-        <div className="rk-cta">
-          <h2 id="t-cta-sobre">Faça parte da coleta seletiva da sua cidade</h2>
-          <p>Encontre um ponto perto de você ou crie sua conta em menos de um minuto.</p>
-          <div className="rk-cta__acoes">
-            <LinkBotao variante="laranja" tamanho="grande" href="/cadastrar">
-              Criar conta gratuita
+      <section className="rk-faixa-rua" aria-labelledby="t-cta-sobre">
+        <div className="rk-container">
+          <div>
+            <h2 id="t-cta-sobre">Comece pelo mapa</h2>
+            <p>Encontre um ponto perto de você. Para juntar pontos, crie sua conta.</p>
+          </div>
+          <div className="rk-acoes">
+            <LinkBotao variante="tinta" tamanho="grande" href="/mapa">
+              Ver o mapa
             </LinkBotao>
-            <LinkBotao variante="contorno" tamanho="grande" href="/mapa" className="rk-btn--sobre-escuro">
-              Ver o mapa <ArrowRight size={18} aria-hidden="true" />
+            <LinkBotao variante="contorno" tamanho="grande" href="/cadastrar">
+              Criar conta
             </LinkBotao>
           </div>
         </div>

@@ -151,7 +151,7 @@ for (const arquivo of arquivos(no('src')).filter((a) => /\.tsx?$/.test(a))) {
 
   const original = readFileSync(arquivo, 'utf8');
   let texto = MODULOS.reduce((t, [de, para]) => t.replaceAll(de, para), original)
-    .replace(/(['"`])\/(logo-reciclaki|instalar\/|marcadores\/|icones\/)/g, `$1${base}/$2`)
+    .replace(/(['"`])\/(marca|instalar\/|marcadores\/|icones\/)/g, `$1${base}/$2`)
     .replace(links, (_, pasta) => {
       linksTrocados++;
 
@@ -197,11 +197,7 @@ trocar(
 );
 trocar(
   'src/app/page.tsx',
-  ['href="/mapa">\n                Encontrar um ponto de coleta', 'href="/demonstracao">\n                Ver todas as funções'],
-  ['href="/cadastrar" className="rk-btn--sobre-escuro">\n                Criar minha conta', 'href="/mapa" className="rk-btn--sobre-escuro">\n                Abrir o mapa'],
-  ['Coleta seletiva em Belo Horizonte</span>', 'Demonstração com dados fictícios</span>'],
-  ['Crie sua conta gratuita ou comece explorando o mapa de pontos de coleta.', 'Esta é uma demonstração: entre em qualquer perfil e use à vontade.'],
-  ['href="/cadastrar">\n              Criar conta gratuita', 'href="/demonstracao">\n              Ver todas as funções'],
+  ['href="/cadastrar">\n              Criar minha conta', 'href="/demonstracao">\n              Ver todas as funções'],
 );
 trocar('src/components/institucional/NumerosAoVivo.tsx', ['Dados reais e anônimos do painel.', 'Dados de exemplo desta demonstração.']);
 trocar(

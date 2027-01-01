@@ -1,8 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { Gift, LogOut } from 'lucide-react';
+import { Marca } from '@/components/comum/Marca';
 import { LinkBotao } from '@/components/ui/link-botao';
 import { Button } from '@/components/ui/button';
 import { formatarPontos } from '@/lib/formatadores';
@@ -21,17 +21,7 @@ export function AppHeader({ usuario, carregando, saindo, aoSair }: AppHeaderProp
   return (
     <header className="rk-topbar">
       <div className="rk-topbar__interno">
-        <Link href={inicio} className="rk-brand" aria-label="Reciclaki — página inicial">
-          <Image
-            src="/logo-reciclaki-simbolo.png"
-            alt=""
-            width={32}
-            height={37}
-            priority
-            unoptimized
-          />
-          <span className="rk-brand-title">Reciclaki</span>
-        </Link>
+        <Marca href={inicio} />
 
         <div className="rk-topbar__acoes">
           {carregando ? null : usuario ? (
@@ -56,7 +46,7 @@ export function AppHeader({ usuario, carregando, saindo, aoSair }: AppHeaderProp
               <LinkBotao variante="contorno" href="/entrar">
                 Entrar
               </LinkBotao>
-              <LinkBotao variante="laranja" href="/cadastrar">
+              <LinkBotao variante="tinta" href="/cadastrar">
                 Cadastrar
               </LinkBotao>
             </>

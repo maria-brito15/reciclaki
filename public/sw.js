@@ -3,7 +3,7 @@
 // - Arquivos do build (/_next/static): têm hash no nome, então o cache nunca fica velho.
 // - Consultas públicas (pontos, materiais, painel): rede primeiro, cópia local sem internet.
 // Nunca guarda telas nem respostas da conta (perfil, descartes, resgates, denúncias, sessão).
-const VERSAO = 'v2';
+const VERSAO = 'v3';
 const CACHE_PAGINAS = `reciclaki-paginas-${VERSAO}`;
 const CACHE_ESTATICOS = `reciclaki-estaticos-${VERSAO}`;
 const CACHE_DADOS = 'reciclaki-dados';
@@ -30,7 +30,7 @@ async function preparar() {
     const estaticos = await caches.open(CACHE_ESTATICOS);
 
     await paginas.put('/mapa', resposta);
-    await Promise.allSettled([...arquivos, '/logo-reciclaki-simbolo.png'].map((url) => estaticos.add(url)));
+    await Promise.allSettled([...arquivos, '/marca.svg'].map((url) => estaticos.add(url)));
   } catch {
     // Sem rede durante a instalação.
   }

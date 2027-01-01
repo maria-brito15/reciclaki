@@ -8,7 +8,8 @@ export type VarianteBotao =
   | 'contorno'
   | 'sutil'
   | 'fantasma'
-  | 'perigo';
+  | 'perigo'
+  | 'tinta';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variante?: VarianteBotao;

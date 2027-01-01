@@ -1,8 +1,8 @@
 /* Tela do catador: alto contraste (≥ 7:1), fonte-base ≥ 18 px e alvos de toque ≥ 48 px. */
 .rk-catador {
-  --color-text: #14231a;
-  --color-text-muted: #2b3b30;
-  --color-border-control: #2b3b30;
+  --color-text: #14203a;
+  --color-text-muted: #2b3856;
+  --color-border-control: #2b3856;
   font-size: 1.125rem;
   color: var(--color-text);
 }

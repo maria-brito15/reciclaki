@@ -17,8 +17,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/mapa',
     scope: '/',
     display: 'standalone',
-    background_color: '#f5f8f6',
-    theme_color: '#f5f8f6',
+    background_color: '#ffffff',
+    theme_color: '#ffffff',
     categories: ['lifestyle', 'utilities'],
     shortcuts: [
       { name: 'Registrar descarte', url: '/descartes/novo' },

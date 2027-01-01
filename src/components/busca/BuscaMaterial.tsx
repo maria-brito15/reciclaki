@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { EstadoCarregando } from '@/components/comum/EstadoCarregando';
 import { EstadoErro } from '@/components/comum/EstadoErro';
 import { EstadoVazio } from '@/components/comum/EstadoVazio';
+import { Lixeira } from '@/components/comum/Lixeira';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -65,6 +66,7 @@ function Catalogo({
                 aria-pressed={ativo}
                 onClick={() => aoEscolher(material)}
               >
+                <Lixeira cor={material.corLixeira} />
                 {material.nome}
               </button>
             </li>
@@ -88,6 +90,13 @@ export function BuscaMaterial({
   const termo = escolhido ? escolhido.id : textoAtrasado.trim();
   const consulta = useBuscaMaterial(termo, localizacao.coordenadas);
   const dados = consulta.data;
+
+  // A home abre o mapa já buscando o material escolhido (/mapa?busca=Papel).
+  useEffect(() => {
+    const pedido = new URLSearchParams(window.location.search).get('busca');
+
+    if (pedido) setTexto(pedido.slice(0, 100));
+  }, []);
 
   useEffect(() => {
     if (!aoMudarResultado) return;

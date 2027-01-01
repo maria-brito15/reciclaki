@@ -1,6 +1,5 @@
 // src/app/layout.tsx
-import '@fontsource-variable/inter';
-import '@fontsource-variable/nunito-sans';
+import '@fontsource-variable/overpass';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f5f8f6',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',

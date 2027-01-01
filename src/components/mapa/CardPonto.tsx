@@ -1,6 +1,7 @@
 // src/components/mapa/CardPonto.tsx
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { Lixeira } from '@/components/comum/Lixeira';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { formatarDistancia, formatarKg } from '@/lib/formatadores';
@@ -95,6 +96,7 @@ export function CardPonto({ ponto, linkDetalhe = false, acoes, titulo = 'h3' }: 
               {ponto.materiaisAceitos.map((material) => (
                 <li key={material.tipoMaterialId}>
                   <Badge variante={material.perigoso ? 'alerta' : 'neutro'}>
+                    <Lixeira cor={material.corLixeira} tamanho={14} />
                     {material.nome}
                     {material.perigoso ? ' (perigoso)' : ''}
                   </Badge>

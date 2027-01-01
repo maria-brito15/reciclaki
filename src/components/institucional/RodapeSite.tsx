@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import { Marca } from '@/components/comum/Marca';
 import type { Perfil } from '@/lib/perfis';
 
 interface RodapeSiteProps {
@@ -14,10 +14,7 @@ export function RodapeSite({ perfil = null }: RodapeSiteProps) {
     <footer className="rk-site-footer">
       <div className="rk-container rk-site-footer__grade">
         <div className="rk-site-footer__marca">
-          <Link href="/" className="rk-brand rk-brand--clara" aria-label="Reciclaki — página inicial">
-            <Image src="/logo-reciclaki-simbolo.png" alt="" width={32} height={37} unoptimized />
-            <span className="rk-brand-title">Reciclaki</span>
-          </Link>
+          <Marca clara />
           <p>
             Coleta seletiva e descarte correto em Belo Horizonte, com pontos, recompensas e
             transparência para toda a cidade.
@@ -64,7 +61,7 @@ export function RodapeSite({ perfil = null }: RodapeSiteProps) {
       </div>
 
       <div className="rk-container rk-site-footer__base">
-        <span>© 2026 Reciclaki · Belo Horizonte, MG</span>
+        <span>© 2026 Reciclaki, Belo Horizonte, MG</span>
         <span>Seus dados pessoais nunca aparecem no painel público.</span>
       </div>
     </footer>

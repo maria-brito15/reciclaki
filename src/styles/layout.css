@@ -62,8 +62,9 @@
 }
 
 .rk-brand-title {
-  font-size: 1.375rem;
-  font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
@@ -355,7 +356,7 @@
   }
 
   .rk-topbar__rotulo,
-  .rk-brand-title {
+  .rk-topbar .rk-brand-title {
     position: absolute;
     width: 1px;
     height: 1px;
