@@ -174,6 +174,6 @@ Run `pnpm seed:reset` before the end-to-end tests.
 
 ---
 
-Published by [Maria Brito](https://dudabrito.netlify.app/en/), a member of the team
+Published by [Maria Brito](https://dudabrito.netlify.app/), a member of the team
 
 If this project helped you, [buy me a coffee on Ko-fi](https://ko-fi.com/dudapbrt) ☕
