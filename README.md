@@ -195,6 +195,6 @@ Rode `pnpm seed:reset` antes dos testes de ponta a ponta.
 
 ---
 
-Publicado por [Maria Brito](https://dudabrito.netlify.app/), integrante da equipe
+Publicado por [Duda P. Brito](https://dudabrito.netlify.app/), integrante da equipe
 
 Se este projeto te ajudou, [me paga um café no Ko-fi](https://ko-fi.com/dudapbrt) ☕
