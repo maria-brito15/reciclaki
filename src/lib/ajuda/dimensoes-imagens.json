@@ -1,0 +1,166 @@
+{
+  "cadastro-botao": [
+    780,
+    304
+  ],
+  "cadastro-fim": [
+    780,
+    1032
+  ],
+  "cadastro-tipo": [
+    780,
+    1547
+  ],
+  "catador-comprovante": [
+    780,
+    686
+  ],
+  "catador-materiais": [
+    780,
+    263
+  ],
+  "catador-ponto": [
+    780,
+    263
+  ],
+  "denuncia-enviar": [
+    780,
+    630
+  ],
+  "denuncia-nova-local": [
+    780,
+    1058
+  ],
+  "denuncias-lista": [
+    780,
+    270
+  ],
+  "descarte-materiais": [
+    780,
+    2024
+  ],
+  "descarte-ponto": [
+    780,
+    676
+  ],
+  "descarte-revisao": [
+    780,
+    1119
+  ],
+  "descarte-sucesso": [
+    780,
+    719
+  ],
+  "descartes-lista": [
+    780,
+    906
+  ],
+  "entrar": [
+    780,
+    614
+  ],
+  "foto-opcoes": [
+    780,
+    424
+  ],
+  "gestor-denuncia-detalhe": [
+    780,
+    1790
+  ],
+  "gestor-denuncias": [
+    780,
+    877
+  ],
+  "gestor-menu": [
+    780,
+    1688
+  ],
+  "gestor-ocupacao": [
+    780,
+    568
+  ],
+  "gestor-ponto-novo": [
+    780,
+    2200
+  ],
+  "gestor-pontos": [
+    780,
+    2177
+  ],
+  "gestor-recolhimento": [
+    780,
+    689
+  ],
+  "gestor-resgates": [
+    780,
+    428
+  ],
+  "gestor-sugestoes": [
+    780,
+    1182
+  ],
+  "mapa-busca": [
+    780,
+    834
+  ],
+  "mapa-resultado": [
+    780,
+    1045
+  ],
+  "materiais-resultado": [
+    780,
+    740
+  ],
+  "materiais": [
+    780,
+    582
+  ],
+  "menu-participante": [
+    780,
+    1688
+  ],
+  "menu-visitante": [
+    780,
+    1688
+  ],
+  "painel": [
+    780,
+    496
+  ],
+  "perfil": [
+    780,
+    2132
+  ],
+  "ponto-detalhe": [
+    780,
+    600
+  ],
+  "recompensas-cidadao": [
+    780,
+    1326
+  ],
+  "recompensas-visitante": [
+    780,
+    448
+  ],
+  "resgate-comprovante": [
+    780,
+    1058
+  ],
+  "resgate-confirmar": [
+    780,
+    1688
+  ],
+  "resgates-lista": [
+    780,
+    682
+  ],
+  "sugestao-nova": [
+    780,
+    2200
+  ],
+  "sugestoes-lista": [
+    780,
+    1177
+  ]
+}

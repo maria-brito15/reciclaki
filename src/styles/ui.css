@@ -1,0 +1,412 @@
+/* =========================================================
+   COMPONENTES UI (CARD, BUTTON, INPUT, SELECT, BADGE)
+   ========================================================= */
+.rk-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16px;
+}
+
+.rk-card-header {
+  margin-bottom: 14px;
+}
+
+.rk-card-title:not(:first-child) {
+  margin-top: var(--space-3);
+}
+
+.rk-card-title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-brand-700);
+}
+
+.rk-card-description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.rk-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rk-card-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botões */
+.rk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+}
+
+.rk-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rk-btn--primario {
+  background-color: var(--color-brand-700);
+  color: var(--color-on-brand);
+}
+
+.rk-btn--primario:hover:not(:disabled) {
+  background-color: var(--color-brand-800);
+}
+
+.rk-btn--laranja,
+.rk-btn--acento {
+  background-color: var(--color-accent-500);
+  color: var(--color-brand-900);
+}
+
+.rk-btn--laranja:hover:not(:disabled),
+.rk-btn--acento:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.rk-btn--amarelo {
+  background-color: var(--color-accent-100);
+  color: var(--color-text);
+}
+
+.rk-btn--contorno {
+  background-color: transparent;
+  border-color: var(--color-brand-700);
+  color: var(--color-brand-700);
+}
+
+.rk-btn--contorno:hover:not(:disabled) {
+  background-color: var(--color-brand-100);
+}
+
+.rk-btn--sutil {
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-700);
+}
+
+.rk-btn--perigo {
+  background-color: var(--color-danger);
+  color: var(--color-on-brand);
+}
+
+/* Inputs, Labels e Selects */
+.rk-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.rk-input,
+.rk-select,
+.rk-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-control);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: background-color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+}
+
+.rk-input:focus,
+.rk-select:focus,
+.rk-textarea:focus {
+  border-color: var(--color-brand-600);
+  box-shadow: 0 0 0 3px var(--color-brand-100);
+}
+
+/* Badges */
+.rk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-700);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+/* =========================================================
+   DIALOG (MODAL) E TOASTS (AVISOS)
+   ========================================================= */
+.rk-dialog {
+  border: none;
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  padding: 24px;
+  max-width: 480px;
+  width: calc(100% - 32px);
+  box-shadow: var(--shadow-overlay);
+}
+
+.rk-dialog::backdrop {
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(3px);
+}
+
+.rk-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-brand-700);
+}
+
+.rk-dialog-fechar {
+  margin-top: 16px;
+}
+
+.rk-toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.rk-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-brand-700);
+  color: var(--color-on-brand);
+}
+
+.rk-toast[data-tipo='erro'] {
+  background-color: var(--color-danger);
+  color: var(--color-on-brand);
+}
+
+.rk-toast-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+/* Primitivas: estados, foto, diálogo, paginação, progresso, badges. */
+.rk-estado-erro {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--color-danger);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  margin: var(--space-4) 0;
+}
+
+.rk-estado-erro svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.rk-estado-erro h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-h3);
+  color: var(--color-danger);
+}
+
+.rk-estado-erro p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+
+.rk-skeleton {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-muted),
+    var(--color-brand-50),
+    var(--color-surface-muted)
+  );
+  background-size: 200% 100%;
+  animation: rk-brilho 1.4s var(--ease) infinite;
+}
+
+@keyframes rk-brilho {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Foto */
+.rk-campo-foto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rk-campo-foto__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rk-campo-foto__previa {
+  max-height: 20rem;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+.rk-campo-foto input:focus-visible + label {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.rk-imagem {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.rk-imagem-falha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 140px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+/* Diálogo, paginação e progresso */
+.rk-dialog {
+  padding: 0;
+}
+
+.rk-dialog__corpo {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rk-dialog__titulo {
+  margin: 0;
+}
+
+.rk-dialog__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rk-paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.rk-progresso {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rk-progresso .rk-progress {
+  flex: 1;
+}
+
+.rk-progresso__texto {
+  font-size: var(--text-small);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-progress[data-alerta] {
+  accent-color: var(--color-warning);
+}
+
+.rk-progress[data-alerta]::-webkit-progress-value {
+  background-color: var(--color-warning);
+}
+
+/* Badges (sempre com texto explícito, nunca só cor) */
+.rk-badge--sucesso {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.rk-badge--alerta {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.rk-badge--erro {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.rk-badge--info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.rk-badge--neutro {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.rk-skeleton-grupo {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+/* Links dentro de tabelas: alvo de toque mínimo de 24 px (WCAG 2.5.8) sem mudar o texto. */
+.rk-table td a {
+  display: inline-block;
+  padding-block: var(--space-1);
+}

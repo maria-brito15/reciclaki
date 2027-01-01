@@ -1,0 +1,9 @@
+/* Reciclaki — folhas de estilo (CSS puro com tokens; classes BEM `rk-*` explícitas). */
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/layout.css";
+@import "../styles/ui.css";
+@import "../styles/domain.css";
+@import "../styles/catador.css";
+@import "../styles/site.css";
+@import "../styles/app.css";

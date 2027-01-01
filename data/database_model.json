@@ -1,0 +1,260 @@
+{
+  "usuarios": [
+    {
+      "_id": "665f00000000000000000101",
+      "perfil": "CIDADAO",
+      "nome": "Rosana Lima",
+      "cpf": "529.982.247-25",
+      "email": "rosana.lima@exemplo.com",
+      "telefone": "(31) 99999-0001",
+      "dataNascimento": "1990-04-12T00:00:00Z",
+      "saldoPontos": 4,
+      "endereco": {
+        "logradouro": "Rua Divinópolis",
+        "numero": "120",
+        "bairro": "Serra",
+        "cidade": "Belo Horizonte",
+        "estado": "MG",
+        "cep": "30220-070"
+      },
+      "criadoEm": "2026-08-20T13:00:00Z"
+    },
+    {
+      "_id": "665f00000000000000000102",
+      "perfil": "CATADOR",
+      "nome": "Fátima Souza",
+      "cpf": "987.654.321-00",
+      "email": "fatima.souza@exemplo.com",
+      "telefone": "(31) 99999-0002",
+      "dataNascimento": "1985-09-30T00:00:00Z",
+      "saldoPontos": 100,
+      "organizacaoId": "665f00000000000000000401",
+      "endereco": {
+        "logradouro": "Beco da Serra",
+        "numero": "35",
+        "bairro": "Serra",
+        "cidade": "Belo Horizonte",
+        "estado": "MG",
+        "cep": "30220-080"
+      },
+      "criadoEm": "2026-08-21T13:00:00Z"
+    },
+    {
+      "_id": "665f00000000000000000103",
+      "perfil": "GESTOR",
+      "nome": "Ana Beatriz Lopes",
+      "cpf": "111.444.777-35",
+      "email": "ana.lopes@slu.exemplo.gov.br",
+      "telefone": "(31) 3000-0000",
+      "dataNascimento": "1982-02-18T00:00:00Z",
+      "saldoPontos": 0,
+      "endereco": {
+        "logradouro": "Avenida do Contorno",
+        "numero": "5000",
+        "bairro": "Savassi",
+        "cidade": "Belo Horizonte",
+        "estado": "MG",
+        "cep": "30110-009"
+      },
+      "criadoEm": "2026-08-15T12:00:00Z"
+    }
+  ],
+
+  "tiposMateriais": [
+    {
+      "_id": "665f00000000000000000201",
+      "nome": "Papel e papelão",
+      "corLixeira": "AZUL",
+      "instrucoesSeparacao": "Entregue seco, sem gordura e sem fita adesiva. Amasse as caixas.",
+      "pontosPorQuilo": 2,
+      "perigoso": false,
+      "palavrasChave": ["papel", "papelao", "jornal", "revista", "caixa", "caixas"]
+    },
+    {
+      "_id": "665f00000000000000000202",
+      "nome": "Pilhas e baterias",
+      "corLixeira": "LARANJA",
+      "instrucoesSeparacao": "Não abra nem perfure. Leve em embalagem fechada.",
+      "pontosPorQuilo": 10,
+      "perigoso": true,
+      "palavrasChave": ["pilha", "pilhas", "bateria", "baterias"]
+    }
+  ],
+
+  "pontosColeta": [
+    {
+      "_id": "665f00000000000000000301",
+      "nome": "Ecoponto do Aglomerado da Serra",
+      "endereco": {
+        "logradouro": "Rua Divinópolis",
+        "numero": "700",
+        "bairro": "Serra",
+        "cidade": "Belo Horizonte",
+        "estado": "MG",
+        "cep": "30220-070"
+      },
+      "telefone": "(31) 3000-1000",
+      "localizacao": { "type": "Point", "coordinates": [-43.9496, -19.9556] },
+      "horarioFuncionamento": [
+        {
+          "diasSemana": ["SEG", "TER", "QUA", "QUI", "SEX"],
+          "horaInicio": "08:00",
+          "horaFim": "17:00"
+        },
+        { "diasSemana": ["SAB"], "horaInicio": "08:00", "horaFim": "12:00" }
+      ],
+      "capacidadeMaximaKg": 1000,
+      "situacao": "ATIVO",
+      "aceitaPerigosos": true,
+      "dataInstalacao": "2026-01-10T00:00:00Z",
+      "materiaisAceitos": [
+        {
+          "tipoMaterialId": "665f00000000000000000201",
+          "capacidadeMaximaKg": 500,
+          "acumuladoKg": 0
+        },
+        {
+          "tipoMaterialId": "665f00000000000000000202",
+          "capacidadeMaximaKg": 50,
+          "acumuladoKg": 1
+        }
+      ]
+    }
+  ],
+
+  "organizacoes": [
+    {
+      "_id": "665f00000000000000000401",
+      "tipoOrganizacao": "COOPERATIVA",
+      "razaoSocial": "Cooperativa Reciclando Vida",
+      "cnpj": "11.222.333/0001-81",
+      "nomeContato": "Marlene Oliveira",
+      "telefone": "(31) 3000-4444",
+      "email": "contato@reciclandovida.exemplo.org",
+      "endereco": {
+        "logradouro": "Rua das Cooperativas",
+        "numero": "50",
+        "bairro": "Barreiro",
+        "cidade": "Belo Horizonte",
+        "estado": "MG",
+        "cep": "30640-000"
+      },
+      "materiaisProcessadosIds": ["665f00000000000000000201"]
+    }
+  ],
+
+  "descartes": [
+    {
+      "_id": "665f00000000000000000501",
+      "usuarioId": "665f00000000000000000101",
+      "pontoColetaId": "665f00000000000000000301",
+      "dataHora": "2026-09-01T14:10:00Z",
+      "pontosGerados": 19,
+      "situacao": "REALIZADO",
+      "itens": [
+        {
+          "tipoMaterialId": "665f00000000000000000201",
+          "pesoKg": 4.5,
+          "pontosPorQuiloAplicado": 2
+        },
+        {
+          "tipoMaterialId": "665f00000000000000000202",
+          "pesoKg": 1,
+          "unidades": 16,
+          "pontosPorQuiloAplicado": 10
+        }
+      ]
+    },
+    {
+      "_id": "665f00000000000000000502",
+      "usuarioId": "665f00000000000000000102",
+      "pontoColetaId": "665f00000000000000000301",
+      "dataHora": "2026-09-02T10:30:00Z",
+      "pontosGerados": 100,
+      "situacao": "REALIZADO",
+      "fotoComprovanteUrl": "https://exemplo.public.blob.vercel-storage.com/seed/entrega-fatima.jpg",
+      "itens": [
+        { "tipoMaterialId": "665f00000000000000000201", "pesoKg": 50, "pontosPorQuiloAplicado": 2 }
+      ]
+    }
+  ],
+
+  "recompensas": [
+    {
+      "_id": "665f00000000000000000601",
+      "descricao": "Vale-transporte (uma passagem)",
+      "custoPontos": 15,
+      "dataValidade": "2026-12-31T23:59:59Z"
+    }
+  ],
+
+  "resgates": [
+    {
+      "_id": "665f00000000000000000701",
+      "usuarioId": "665f00000000000000000101",
+      "recompensaId": "665f00000000000000000601",
+      "dataHora": "2026-09-05T13:00:00Z",
+      "pontosUtilizados": 15,
+      "codigo": "RES-2026-00031",
+      "situacao": "UTILIZADO"
+    }
+  ],
+
+  "recolhimentos": [
+    {
+      "_id": "665f00000000000000000801",
+      "pontoColetaId": "665f00000000000000000301",
+      "organizacaoId": "665f00000000000000000401",
+      "dataHora": "2026-09-10T11:00:00Z",
+      "pesoTotalKg": 54.5,
+      "situacao": "REALIZADO",
+      "placaVeiculo": "QWE-1A23",
+      "nomeResponsavel": "Marlene Oliveira",
+      "itens": [{ "tipoMaterialId": "665f00000000000000000201", "pesoKg": 54.5 }]
+    }
+  ],
+
+  "denuncias": [
+    {
+      "_id": "665f00000000000000000901",
+      "protocolo": "REC-2026-00123",
+      "usuarioId": "665f00000000000000000101",
+      "localizacao": { "type": "Point", "coordinates": [-43.9511, -19.9549] },
+      "fotoUrl": "https://exemplo.public.blob.vercel-storage.com/seed/terreno-baldio.jpg",
+      "descricao": "Terreno baldio com entulho e lixo acumulado.",
+      "situacao": "RESOLVIDA",
+      "historico": [
+        { "situacao": "RECEBIDA", "dataHora": "2026-09-15T12:00:00Z" },
+        { "situacao": "ENCAMINHADA_REGIONAL", "dataHora": "2026-09-16T14:30:00Z" },
+        { "situacao": "EQUIPE_DESIGNADA", "dataHora": "2026-09-18T09:00:00Z" },
+        {
+          "situacao": "RESOLVIDA",
+          "dataHora": "2026-09-19T16:45:00Z",
+          "fotoUrl": "https://exemplo.public.blob.vercel-storage.com/seed/terreno-limpo.jpg"
+        }
+      ]
+    }
+  ],
+
+  "sugestoesPontos": [
+    {
+      "_id": "665f00000000000000000a01",
+      "usuarioId": "665f00000000000000000101",
+      "localizacao": { "type": "Point", "coordinates": [-43.9523, -19.9561] },
+      "fotoUrl": "https://exemplo.public.blob.vercel-storage.com/seed/fim-do-beco.jpg",
+      "descricao": "Espaço no fim do beco para uma caçamba comunitária.",
+      "situacao": "EM_ANALISE",
+      "demandaPopular": false,
+      "criadoEm": "2026-09-12T15:00:00Z"
+    }
+  ],
+
+  "apoiosSugestoes": [
+    {
+      "_id": "665f00000000000000000b01",
+      "sugestaoPontoId": "665f00000000000000000a01",
+      "usuarioId": "665f00000000000000000102",
+      "criadoEm": "2026-09-13T09:20:00Z"
+    }
+  ]
+}

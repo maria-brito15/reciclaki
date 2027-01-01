@@ -1,0 +1,222 @@
+/* Tela do catador: alto contraste (≥ 7:1), fonte-base ≥ 18 px e alvos de toque ≥ 48 px. */
+.rk-catador {
+  --color-text: #14231a;
+  --color-text-muted: #2b3b30;
+  --color-border-control: #2b3b30;
+  font-size: 1.125rem;
+  color: var(--color-text);
+}
+
+.rk-catador :where(p, li, label, span, dd, dt) {
+  font-size: 1.125rem;
+}
+
+.rk-catador h1 {
+  color: var(--color-brand-900);
+}
+
+.rk-catador .rk-btn {
+  min-height: 56px;
+  font-size: 1.25rem;
+  background-image: none;
+}
+
+.rk-catador .rk-btn--primario {
+  background-color: var(--color-brand-900);
+  color: var(--color-on-brand);
+}
+
+.rk-catador .rk-btn--primario:hover:not(:disabled) {
+  background-color: var(--color-brand-800);
+}
+
+.rk-catador .rk-btn--contorno {
+  border-width: 2px;
+  color: var(--color-brand-900);
+  border-color: var(--color-brand-900);
+}
+
+.rk-catador .rk-input,
+.rk-catador .rk-select {
+  min-height: 56px;
+  font-size: 1.25rem;
+  border-width: 2px;
+}
+
+.rk-catador__grade {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .rk-catador__grade {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.rk-catador__principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rk-catador__secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rk-catador__secao h2 {
+  margin: 0;
+}
+
+.rk-catador__pontos {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rk-opcao--grande {
+  min-height: 64px;
+  padding: var(--space-4);
+  border-width: 2px;
+  font-size: 1.25rem;
+}
+
+.rk-opcao--grande .rk-radio {
+  width: 32px;
+  height: 32px;
+}
+
+.rk-catador__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.rk-chip--grande {
+  min-height: 56px;
+  padding: 0 var(--space-5);
+  font-size: 1.125rem;
+  border-width: 2px;
+  color: var(--color-brand-900);
+  border-color: var(--color-brand-900);
+}
+
+.rk-chip--grande[aria-pressed='true'] {
+  background-color: var(--color-brand-900);
+  border-color: var(--color-brand-900);
+}
+
+.rk-catador__pesos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rk-catador__peso {
+  padding: var(--space-4);
+  border: 2px solid var(--color-brand-900);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.rk-catador__controle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rk-catador__controle .rk-input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  flex: 1;
+}
+
+.rk-catador__unidade {
+  font-weight: 800;
+}
+
+.rk-catador__passo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-brand-900);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-900);
+  cursor: pointer;
+}
+
+.rk-catador__passo:hover {
+  background-color: var(--color-brand-900);
+  color: var(--color-on-brand);
+}
+
+.rk-catador__total {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-catador__historico {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rk-catador__historico h2,
+.rk-catador__historico h3 {
+  margin: 0;
+}
+
+.rk-catador__mes {
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-brand-900);
+  color: var(--color-on-brand);
+}
+
+.rk-catador__mes p {
+  margin: 0;
+  color: var(--color-on-brand);
+}
+
+.rk-catador__mes-kg {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-catador__entrega {
+  padding: var(--space-4);
+  border: 2px solid var(--color-border-control);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.rk-catador__entrega p {
+  margin: 0 0 var(--space-1);
+}
+
+.rk-catador__entrega-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-weight: 800;
+}
+
+.rk-catador__pontos {
+  color: var(--color-brand-900);
+}
+
+.rk-catador .rk-label,
+.rk-catador .rk-campo__dica,
+.rk-catador .rk-campo__erro {
+  font-size: 1.125rem;
+}

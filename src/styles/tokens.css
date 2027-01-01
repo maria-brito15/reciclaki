@@ -1,0 +1,116 @@
+/* Tokens do Design System Reciclaki — única fonte de cor, tipografia, espaço e movimento. */
+:root {
+  /* Marca */
+  --color-brand-50: #effaf3;
+  --color-brand-100: #dcf5e5;
+  --color-brand-600: #16915c;
+  --color-brand-700: #0b7547;
+  --color-brand-800: #085a38;
+  --color-brand-900: #06301f;
+
+  /* Acento */
+  --color-accent-500: #b9ee4b;
+  --color-accent-100: #eefbd3;
+
+  /* Superfícies e texto */
+  --color-canvas: #f5f8f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #edf3ef;
+  --color-border: #e0e9e3;
+  --color-border-control: #75857b; /* bordas de controles: >= 3:1 sobre branco */
+  --color-text: #12261b;
+  --color-text-muted: #4c6156;
+  --color-on-brand: #ffffff;
+  --color-overlay: rgba(6, 48, 31, 0.5);
+  --color-header-glass: rgba(245, 248, 246, 0.86);
+
+  /* Semânticas */
+  --color-danger: #a12e32;
+  --color-danger-bg: #fcebec;
+  --color-warning: #895300;
+  --color-warning-bg: #fff0d6;
+  --color-info: #0b5c86;
+  --color-info-bg: #e3f3fb;
+  --color-success: #085a38;
+  --color-success-bg: #dcf5e5;
+  --color-inactive: #5f6661;
+  --color-inactive-bg: #eceeea;
+
+  /* Foco */
+  --focus-ring: 3px solid var(--color-brand-800);
+  --focus-offset: 2px;
+
+  /* Tipografia */
+  --font-display: 'Nunito Sans Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --text-display: 2.25rem;
+  --text-h1: 1.875rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* Espaço */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Raio */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Sombra */
+  --shadow-card: 0 1px 2px rgba(6, 48, 31, 0.05), 0 4px 16px rgba(6, 48, 31, 0.05);
+  --shadow-overlay: 0 16px 40px rgba(6, 48, 31, 0.2);
+
+  /* Medidas */
+  --control-height: 48px;
+  --touch-min: 44px;
+  --content-max: 1200px;
+  --form-max: 520px;
+  --prose-max: 720px;
+  --gutter: 16px;
+  --topbar-height: 56px;
+  --bottombar-height: 64px;
+  --sidebar-width: 240px;
+
+  /* Movimento */
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-slow: 260ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --topbar-height: 64px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --text-display: 1.875rem;
+    --text-h1: 1.625rem;
+    --text-h2: 1.375rem;
+  }
+}

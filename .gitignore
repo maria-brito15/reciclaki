@@ -1,0 +1,28 @@
+# .gitignore
+node_modules/
+.next/
+out/
+build/
+coverage/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+.claude/
+test-results/
+playwright-report/
+blob-report/
+.specify/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Caches e artefatos de build
+.next*/
+src.zip
+
+# Fotos enviadas em desenvolvimento (sem Vercel Blob)
+.uploads/

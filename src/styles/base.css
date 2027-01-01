@@ -1,0 +1,131 @@
+/* RECICLAKI - TEMA GLOBAL */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Conteúdo principal de todas as páginas */
+:where(.rk-main) :where(h1) {
+  font-size: var(--text-h1);
+  font-weight: 800;
+  color: var(--color-brand-900);
+  margin: 0 0 var(--space-2);
+  line-height: 1.2;
+}
+
+:where(.rk-main) :where(h2) {
+  font-size: var(--text-h2);
+  font-weight: 800;
+  color: var(--color-brand-900);
+  margin: var(--space-5) 0 var(--space-2);
+  line-height: 1.25;
+}
+
+:where(.rk-main) :where(h3) {
+  font-size: var(--text-h3);
+  font-weight: 800;
+  color: var(--color-brand-900);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+:where(.rk-main) :where(p) {
+  margin: 0 0 12px;
+  color: var(--color-text-muted);
+}
+
+.rk-main :where(a:not([class])) {
+  color: var(--color-brand-700);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rk-main :where(a:not([class])):hover {
+  color: var(--color-brand-900);
+  text-decoration: underline;
+}
+
+/* Foco visível e movimento reduzido (Design System 5.4 e 5.10) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+h1,
+h2,
+h3,
+.rk-brand-title {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+.rk-btn--fantasma {
+  background-color: transparent;
+  color: var(--color-brand-800);
+}
+
+.rk-btn--fantasma:hover:not(:disabled) {
+  background-color: var(--color-brand-100);
+}
+
+.rk-btn--grande {
+  min-height: 56px;
+  font-size: 1.125rem;
+}
+
+.rk-btn--bloco {
+  width: 100%;
+}
+
+.rk-spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-brand-100);
+  border-top-color: var(--color-brand-700);
+  border-radius: var(--radius-pill);
+  animation: rk-giro 0.8s linear infinite;
+}
+
+.rk-spinner--sm {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+@keyframes rk-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rk-estado-carregando {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  color: var(--color-text-muted);
+}

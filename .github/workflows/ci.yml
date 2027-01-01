@@ -1,0 +1,49 @@
+# .github/workflows/ci.yml
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      JWT_SECRET: ci-segredo-de-teste-com-mais-de-32-caracteres
+      SEED_SENHA: senha-de-teste-ci
+      NEXT_TELEMETRY_DISABLED: '1'
+      RESTHEART_URL: http://localhost:8080
+      RESTHEART_USERNAME: admin
+      RESTHEART_PASSWORD: secret
+      RESTHEART_DATABASE: reciclaki_test
+      BLOB_READ_WRITE_TOKEN: token-de-teste-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Banco (Mongo em replica set + RESTHeart)
+        run: |
+          docker compose up -d --wait
+          curl --silent --show-error --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/ping
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Build
+        run: pnpm build
+      - name: Testes
+        run: pnpm test

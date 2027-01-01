@@ -1,0 +1,379 @@
+/* Shell do app: topo, navegação lateral (≥ 1024 px), barra inferior (< 1024 px) e conteúdo. */
+.rk-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.rk-shell__corpo {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: calc(var(--content-max) + var(--sidebar-width) + var(--gutter) * 2);
+  margin: 0 auto;
+}
+
+.rk-main {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--gutter) calc(var(--bottombar-height) + var(--space-8) + env(safe-area-inset-bottom));
+}
+
+.rk-main:focus {
+  outline: none;
+}
+
+/* Topo */
+.rk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-height);
+  background-color: var(--color-header-glass);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rk-topbar__interno {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--gutter);
+}
+
+.rk-topbar__acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-brand-900);
+  text-decoration: none;
+  min-height: var(--touch-min);
+}
+
+.rk-brand-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rk-saldo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-100);
+  color: var(--color-brand-900);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rk-saldo__valor {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+/* No celular o texto fica só para leitores de tela (o link continua com nome completo). */
+.rk-saldo__cta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  text-decoration: underline;
+}
+
+/* Navegação lateral */
+.rk-sidenav {
+  display: none;
+}
+
+/* Barra inferior */
+.rk-bottomnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.rk-bottomnav__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: var(--bottombar-height);
+  display: flex;
+}
+
+.rk-bottomnav__lista > li {
+  flex: 1;
+  display: flex;
+}
+
+.rk-bottomnav__link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--touch-min);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rk-bottomnav__link[aria-current='page'] {
+  color: var(--color-brand-800);
+  font-weight: 800;
+  box-shadow: inset 0 3px 0 var(--color-brand-700);
+  background-color: var(--color-brand-50);
+}
+
+/* Sub-abas da seção */
+.rk-subnav {
+  margin-bottom: var(--space-5);
+  overflow-x: auto;
+  position: relative;
+  scrollbar-width: none;
+}
+
+.rk-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Esmaece a borda direita em telas estreitas: indica que há mais abas ao rolar. */
+@media (max-width: 1023px) {
+  .rk-subnav {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+}
+
+.rk-subnav__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--space-2);
+  min-width: max-content;
+}
+
+.rk-subnav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-control);
+  background-color: var(--color-surface);
+  color: var(--color-brand-800);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rk-subnav__link[aria-current='page'] {
+  background-color: var(--color-brand-800);
+  border-color: var(--color-brand-800);
+  color: var(--color-on-brand);
+}
+
+/* Cabeçalho de página */
+.rk-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.rk-page-header__texto {
+  min-width: 0;
+  max-width: var(--prose-max);
+}
+
+.rk-page-header h1 {
+  margin: 0 0 var(--space-1);
+}
+
+.rk-page-header p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .rk-saldo__cta {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rk-bottomnav {
+    display: none;
+  }
+
+  .rk-main {
+    padding-bottom: var(--space-12);
+  }
+
+  .rk-sidenav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 0 0 var(--sidebar-width);
+    width: var(--sidebar-width);
+    position: sticky;
+    top: var(--topbar-height);
+    align-self: flex-start;
+    height: calc(100vh - var(--topbar-height));
+    padding: var(--space-4) var(--space-3);
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto;
+  }
+
+  .rk-sidenav[data-recolhida] {
+    flex-basis: 72px;
+    width: 72px;
+  }
+
+  .rk-sidenav[data-recolhida] .rk-sidenav__rotulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .rk-sidenav--reserva {
+    display: block;
+  }
+
+  .rk-sidenav__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
+
+.rk-sidenav__link,
+.rk-sidenav__alternar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-body);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rk-sidenav__link:hover,
+.rk-sidenav__alternar:hover {
+  background-color: var(--color-brand-100);
+}
+
+.rk-sidenav__link[aria-current='page'] {
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-900);
+  font-weight: 800;
+  box-shadow: inset 4px 0 0 var(--color-brand-700);
+}
+
+.rk-lista--menu {
+  margin: var(--space-3) 0;
+}
+
+.rk-skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand-800);
+  color: var(--color-on-brand);
+  font-weight: 700;
+}
+
+.rk-skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Telas estreitas (até 420 px): topo compacto, sem estourar a largura */
+@media (max-width: 479px) {
+  .rk-topbar__interno {
+    padding: 0 var(--space-3);
+  }
+
+  .rk-topbar__acoes {
+    gap: var(--space-1);
+  }
+
+  .rk-topbar__acoes .rk-btn {
+    min-width: var(--touch-min);
+    padding: 0 var(--space-3);
+  }
+
+  .rk-topbar__rotulo,
+  .rk-brand-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+  .rk-brand-title {
+    font-size: 1.125rem;
+  }
+}
+
+/* Mobile: a ação principal de um formulário ocupa a largura toda (alvo de toque amplo, uso com uma mão). */
+@media (max-width: 639px) {
+  .rk-main form .rk-btn[type='submit']:only-child {
+    width: 100%;
+  }
+}

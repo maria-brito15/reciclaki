@@ -1,0 +1,443 @@
+/* Camada visual do app: telas logadas, navegação e comportamento no celular. Carregado por último. */
+
+/* Título de página: texto direto, sem banner. A ação da tela fica ao lado. */
+.rk-page-header {
+  align-items: center;
+  margin-bottom: var(--space-5);
+}
+
+.rk-page-header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Abertura do mapa */
+.rk-hero {
+  display: block;
+  margin-bottom: var(--space-4);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.rk-hero h1 {
+  color: var(--color-brand-900);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.rk-hero p {
+  color: var(--color-text-muted);
+}
+
+.rk-main h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Botões */
+.rk-btn {
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
+}
+
+.rk-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* O link do estado vazio tem a mesma cara dos botões. */
+.rk-empty-state a:not(.rk-btn) {
+  border-radius: var(--radius-pill);
+}
+
+/* Navegação */
+.rk-topbar,
+.rk-site-header {
+  border-bottom-color: transparent;
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+.rk-topbar {
+  padding-top: env(safe-area-inset-top);
+  height: calc(var(--topbar-height) + env(safe-area-inset-top));
+}
+
+.rk-saldo {
+  background-color: var(--color-accent-500);
+}
+
+.rk-sidenav {
+  border-right: 0;
+}
+
+.rk-sidenav__link,
+.rk-sidenav__alternar {
+  border-radius: var(--radius-pill);
+}
+
+.rk-sidenav__link[aria-current='page'] {
+  background-color: var(--color-brand-800);
+  color: var(--color-on-brand);
+  box-shadow: none;
+}
+
+.rk-bottomnav {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+.rk-bottomnav__link {
+  font-size: var(--text-caption);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rk-bottomnav__link svg {
+  box-sizing: content-box;
+  padding: 4px 18px;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--motion-normal) var(--ease);
+}
+
+.rk-bottomnav__link[aria-current='page'] {
+  background: none;
+  box-shadow: none;
+}
+
+.rk-bottomnav__link[aria-current='page'] svg {
+  background-color: var(--color-accent-500);
+  color: var(--color-brand-900);
+}
+
+/* Abas da seção: controle único em vez de botões soltos */
+.rk-subnav__link {
+  border-color: transparent;
+  background-color: var(--color-surface-muted);
+}
+
+/* Superfícies */
+.rk-card,
+.rk-item-card,
+.rk-recompensa,
+.rk-dl,
+.rk-stats-card,
+.rk-auth-section {
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+.rk-stats-card[data-destaque] {
+  background-color: var(--color-accent-100);
+}
+
+.rk-stats-grid dd {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.rk-saldo-card {
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-brand-900);
+  box-shadow: none;
+}
+
+.rk-saldo-card__valor {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.rk-saldo-card__valor small {
+  letter-spacing: 0;
+}
+
+.rk-dl dt {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: var(--text-small);
+}
+
+.rk-empty-state {
+  border: 0;
+  background-color: var(--color-surface-muted);
+}
+
+/* Campos: 16 px evita o zoom automático do iOS ao focar */
+.rk-input,
+.rk-select,
+.rk-textarea {
+  font-size: 1rem;
+}
+
+.rk-busca__entrada .rk-input {
+  min-height: 56px;
+  border-radius: var(--radius-pill);
+  padding-left: 48px;
+}
+
+.rk-busca__entrada > svg {
+  left: 18px;
+}
+
+/* Atalhos do início */
+.rk-action-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+}
+
+.rk-action-card {
+  min-height: 0;
+  padding: var(--space-3) var(--space-1);
+  gap: var(--space-2);
+  box-shadow: none;
+}
+
+.rk-action-card--verde {
+  background-color: var(--color-brand-100);
+}
+
+.rk-action-card--azul {
+  background-color: var(--color-info-bg);
+}
+
+.rk-action-card--lima {
+  background-color: var(--color-accent-500);
+}
+
+.rk-action-card--branco {
+  background-color: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.rk-action-card__title {
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+/* Convite de instalação e aviso de conexão */
+.rk-instalar {
+  position: fixed;
+  z-index: 45;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: calc(var(--bottombar-height) + env(safe-area-inset-bottom) + var(--space-3));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-brand-900);
+  color: var(--color-on-brand);
+  box-shadow: var(--shadow-overlay);
+}
+
+.rk-instalar p {
+  flex: 1;
+  margin: 0;
+  color: inherit;
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.rk-instalar strong {
+  display: block;
+  font-size: var(--text-body);
+}
+
+.rk-instalar svg {
+  display: inline;
+  vertical-align: -3px;
+}
+
+.rk-instalar__fechar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rk-instalar :focus-visible {
+  outline-color: var(--color-accent-500);
+}
+
+.rk-offline {
+  padding: var(--space-2) var(--gutter);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-align: center;
+}
+
+.rk-auth-section h1 {
+  margin-bottom: var(--space-5);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.rk-shell > .rk-site-footer {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .rk-instalar {
+    left: auto;
+    right: var(--space-6);
+    bottom: var(--space-6);
+    width: 380px;
+  }
+}
+
+/* No celular o app usa a tela toda: sem rodapé institucional, com a barra inferior sempre à mão. */
+@media (max-width: 1023px) {
+  .rk-shell > .rk-site-footer {
+    display: none;
+  }
+
+  .rk-shell {
+    min-height: 100dvh;
+  }
+
+  .rk-main {
+    padding-top: var(--space-4);
+  }
+
+  .rk-toast-container {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(var(--bottombar-height) + env(safe-area-inset-bottom) + var(--space-3));
+    max-width: none;
+  }
+
+  .rk-mapa-pontos__lista {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Mapa baixo o bastante para sobrar tela onde rolar a página com o dedo. */
+  .rk-mapa-pontos__mapa .leaflet-container {
+    height: min(56svh, 26rem) !important;
+  }
+
+  /* O mapa aparece já na primeira tela: textos de apoio dão lugar a ele. */
+  .rk-mapa-pontos__topo p,
+  .rk-busca__legenda {
+    display: none;
+  }
+
+  .rk-busca {
+    margin: 0 0 var(--space-4);
+  }
+
+  .rk-busca .rk-form {
+    gap: var(--space-2);
+  }
+
+  .rk-mapa-pontos__topo h2 {
+    margin: 0;
+  }
+
+  .rk-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .rk-stats-card {
+    padding: var(--space-4);
+  }
+
+  .rk-stats-card[data-destaque] {
+    grid-column: 1 / -1;
+  }
+
+  .rk-stats-card:not([data-destaque]) dd {
+    font-size: 1.375rem;
+  }
+
+  .rk-busca .rk-lista--chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .rk-busca .rk-lista--chips .rk-chip {
+    white-space: nowrap;
+  }
+
+  .rk-subnav {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+
+  .rk-alternar .rk-chip {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .rk-card-footer .rk-btn,
+  .rk-page-header > .rk-acoes,
+  .rk-page-header > .rk-acoes .rk-btn,
+  .rk-etapa__acoes .rk-btn {
+    flex: 1;
+  }
+
+  /* Diálogos viram folhas que sobem da borda de baixo, perto do polegar. */
+  .rk-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  }
+
+  .rk-dialog[open] {
+    animation: rk-subir var(--motion-slow) var(--ease);
+  }
+
+  .rk-dialog__corpo {
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+
+  .rk-dialog .rk-btn {
+    width: 100%;
+  }
+
+  .rk-auth-section {
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .rk-auth-section form > .rk-btn[type='submit'] {
+    width: 100%;
+  }
+}
+
+@keyframes rk-subir {
+  from {
+    transform: translateY(100%);
+  }
+}

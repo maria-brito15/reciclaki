@@ -1,0 +1,1273 @@
+/* =========================================================
+   MAPA (LEAFLET) E FORMULÁRIOS EM GERAL
+   ========================================================= */
+.rk-main .leaflet-container {
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.rk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================================================
+   FORMULÁRIOS, FIELDSETS, BOTÕES NATIVOS E TABELAS
+   ========================================================= */
+.rk-fieldset {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  padding: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.rk-legend {
+  padding: 0 10px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--color-brand-700);
+}
+
+/* Tabelas (usadas no painel do gestor, resgates, etc.) */
+.rk-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin: 16px 0;
+}
+
+.rk-table th {
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-700);
+  text-align: left;
+  padding: 12px 14px;
+  font-size: var(--text-small);
+  font-weight: 800;
+}
+
+.rk-table td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.92rem;
+}
+
+/* =========================================================
+   HOME (BANNER + GRID DO MOCKUP) E PÁGINAS DE AUTH
+   ========================================================= */
+.rk-hero {
+  background-color: var(--color-brand-700);
+  color: var(--color-on-brand);
+  border-radius: var(--radius-2xl);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.rk-hero h1 {
+  color: var(--color-on-brand);
+  font-size: 1.75rem;
+  margin: 0 0 8px;
+}
+
+.rk-hero p {
+  color: var(--color-on-brand);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.rk-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.rk-action-card {
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  min-height: 140px;
+  text-decoration: none;
+  color: var(--color-brand-900);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--motion-fast) var(--ease);
+}
+
+.rk-action-card:hover {
+  transform: translateY(-3px);
+}
+
+.rk-action-card--amarelo {
+  background-color: var(--color-accent-100);
+}
+
+.rk-action-card--laranja {
+  background-color: var(--color-accent-500);
+}
+
+.rk-action-card--verde {
+  background-color: var(--color-brand-100);
+}
+
+.rk-action-card__title {
+  font-size: var(--text-body);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Centraliza formulários de Entrar e Cadastrar */
+.rk-auth-section {
+  max-width: 620px;
+  margin: 12px auto 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 28px 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.rk-auth-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.rk-alerta {
+  color: var(--color-danger);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+@media (max-width: 768px) {
+  .rk-hero {
+    padding: 22px 20px;
+  }
+
+  .rk-hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .rk-action-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+/* =========================================================
+   GRID DO ENDEREÇO (CEP AUTOMÁTICO) E LOGIN COMPACTO
+   ========================================================= */
+.rk-auth-section--sm {
+  max-width: 460px;
+}
+
+.rk-endereco-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.rk-col-full {
+  grid-column: 1 / -1;
+}
+
+.rk-cep-status {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-brand-700);
+}
+
+@media (max-width: 540px) {
+  .rk-endereco-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estiliza listas de detalhes (<dl>, <dt>, <dd>) como no /perfil */
+.rk-dl {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-card);
+  margin: 12px 0 20px;
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) 1fr;
+  gap: 8px 16px;
+}
+
+.rk-dl dt {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-brand-100);
+}
+
+.rk-dl dd {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--color-text);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-brand-100);
+  word-break: break-word;
+}
+
+@media (max-width: 600px) {
+  .rk-dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .rk-dl dt {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-top: 8px;
+  }
+
+  .rk-dl dd {
+    padding-top: 0;
+    padding-bottom: 10px;
+  }
+}
+
+/* =========================================================
+   CABEÇALHO DE PÁGINA, GRID DE CARDS E ESTADO VAZIO
+   ========================================================= */
+.rk-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.rk-page-header h1 {
+  margin-bottom: 4px;
+}
+
+.rk-page-header p {
+  margin: 0;
+}
+
+.rk-saldo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--color-brand-100);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.rk-saldo-bar p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+/* Grid responsivo de cards para listas (Recompensas, Denúncias, Sugestões, etc.) */
+.rk-cards-grid {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.rk-cards-grid > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rk-cards-grid > li > * {
+  flex: 1;
+}
+
+/* Estado vazio (Descartes, Resgates, Denúncias, Sugestões) */
+.rk-empty-state {
+  background-color: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 40px 24px;
+  text-align: center;
+  max-width: 560px;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rk-empty-state__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.rk-empty-state h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.rk-empty-state p {
+  margin: 0 0 8px;
+  max-width: 400px;
+}
+
+.rk-empty-state a:not(.rk-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-500);
+  color: var(--color-brand-900) !important; /* branco sobre laranja não passa de 2:1 */
+  font-weight: 800;
+  text-decoration: none !important;
+  transition: background-color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+}
+
+.rk-empty-state a:not(.rk-btn):hover {
+  filter: brightness(0.94);
+}
+
+/* =========================================================
+   PAINEL DE TRANSPARÊNCIA (CARDS DE INDICADORES)
+   ========================================================= */
+.rk-stats-grid {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 18px 0 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.rk-stats-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rk-stats-card[data-destaque] {
+  background-color: var(--color-brand-50);
+}
+
+.rk-stats-grid dt {
+  border-bottom: none;
+  padding: 0;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.rk-stats-grid dd {
+  border-bottom: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand-900);
+  line-height: 1.15;
+}
+
+/* =========================================================
+   AJUSTES FINOS NAS TELAS DO GESTOR E LISTAS COM CARDS
+   ========================================================= */
+/* Listas de cards (sem marcadores) */
+.rk-lista {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rk-lista--chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.rk-lista-texto {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-5);
+}
+
+/* Grupo de ações lado a lado */
+.rk-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Barra de progresso (Ocupação dos pontos) */
+.rk-progress {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: none;
+  background-color: var(--color-brand-100);
+  accent-color: var(--color-brand-700);
+  margin: 6px 0;
+}
+
+.rk-progress::-webkit-progress-bar {
+  background-color: var(--color-brand-100);
+  border-radius: var(--radius-pill);
+}
+
+.rk-progress::-webkit-progress-value {
+  background-color: var(--color-brand-700);
+  border-radius: var(--radius-pill);
+}
+
+/* Checkbox alinhado com o texto (ex: "Mostrar só pontos em alerta") */
+.rk-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin: 8px 0 14px;
+}
+
+/* Componentes compartilhados e de domínio (classes BEM explícitas). */
+
+/* Chips selecionáveis */
+.rk-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-control);
+  background-color: var(--color-surface);
+  color: var(--color-brand-800);
+  font-family: inherit;
+  font-size: var(--text-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rk-chip[aria-pressed='true'] {
+  background-color: var(--color-brand-800);
+  border-color: var(--color-brand-800);
+  color: var(--color-on-brand);
+}
+
+.rk-alternar {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+/* Avisos inline */
+.rk-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  margin: var(--space-3) 0;
+  font-size: var(--text-small);
+}
+
+.rk-aviso--info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+  border-color: var(--color-info);
+}
+
+.rk-aviso--alerta {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning);
+}
+
+.rk-aviso--erro {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.rk-aviso--sucesso {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: var(--color-brand-600);
+}
+
+.rk-dica {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.rk-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rk-campo__erro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.rk-campo__dica {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.rk-input[aria-invalid='true'],
+.rk-select[aria-invalid='true'],
+.rk-textarea[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  border-width: 2px;
+}
+
+.rk-input,
+.rk-select,
+.rk-textarea {
+  min-height: var(--control-height);
+}
+
+.rk-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.rk-checkbox,
+.rk-radio {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--color-brand-700);
+  flex: none;
+}
+
+.rk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Busca + mapa */
+.rk-busca {
+  margin: var(--space-5) 0;
+}
+
+.rk-busca__entrada {
+  position: relative;
+}
+
+.rk-busca__entrada > svg {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.rk-busca__entrada .rk-input {
+  padding-left: var(--space-10);
+}
+
+.rk-busca__legenda {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.rk-busca__local {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.rk-busca__local p {
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.rk-mapa-pontos__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rk-mapa-pontos__corpo {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rk-mapa-pontos__corpo[data-modo='lista'] .rk-mapa-pontos__mapa,
+.rk-mapa-pontos__corpo[data-modo='mapa'] .rk-mapa-pontos__lista {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .rk-mapa-pontos__corpo {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .rk-mapa-pontos__corpo .rk-mapa-pontos__mapa,
+  .rk-mapa-pontos__corpo .rk-mapa-pontos__lista {
+    display: block !important;
+  }
+
+  .rk-alternar {
+    display: none;
+  }
+}
+
+.rk-mapa-pontos__lista {
+  max-height: 32rem;
+  overflow-y: auto;
+}
+
+.rk-marcador {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+/* Opções em cartão (radio real) */
+.rk-opcoes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .rk-opcoes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rk-opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--touch-min);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.rk-opcao:has(input:checked) {
+  border-color: var(--color-brand-700);
+  background-color: var(--color-brand-50);
+}
+
+.rk-opcao:has(input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.rk-opcao__dica {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.rk-aviso > svg {
+  flex: none;
+}
+
+.rk-aviso > p {
+  margin: 0;
+  flex: 1;
+}
+
+/* Saldo (BalanceCard) */
+.rk-saldo-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  margin: var(--space-4) 0;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-brand-800);
+  color: var(--color-on-brand);
+  box-shadow: var(--shadow-card);
+}
+
+.rk-saldo-card__rotulo {
+  display: block;
+  font-size: var(--text-small);
+}
+
+.rk-saldo-card__valor {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-saldo-card__valor small {
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+/* Etapas (Stepper) e formulários em etapas */
+.rk-stepper {
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.rk-stepper__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.rk-stepper__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-border-control);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-stepper__item[data-estado='atual'] {
+  color: var(--color-brand-900);
+  font-weight: 800;
+}
+
+.rk-stepper__item[data-estado='atual'] .rk-stepper__numero {
+  background-color: var(--color-brand-800);
+  border-color: var(--color-brand-800);
+  color: var(--color-on-brand);
+}
+
+.rk-stepper__item[data-estado='concluida'] .rk-stepper__numero {
+  background-color: var(--color-brand-100);
+  border-color: var(--color-brand-700);
+  color: var(--color-brand-800);
+}
+
+.rk-form--estreito {
+  max-width: var(--form-max);
+}
+
+.rk-etapa__titulo {
+  margin: 0;
+  font-size: var(--text-h3);
+}
+
+.rk-etapa__titulo:focus {
+  outline: none;
+}
+
+.rk-etapa__acoes {
+  margin-top: var(--space-2);
+}
+
+.rk-previa {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-accent-100);
+  color: var(--color-brand-900);
+}
+
+.rk-previa__valor {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-previa__selo {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.rk-previa .rk-dica {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text);
+}
+
+.rk-sucesso {
+  max-width: var(--form-max);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.rk-sucesso > svg {
+  color: var(--color-brand-700);
+}
+
+.rk-sucesso h2 {
+  margin: 0;
+}
+
+.rk-sucesso p {
+  margin: 0;
+}
+
+.rk-sucesso__destaque {
+  font-size: var(--text-h3);
+  font-weight: 800;
+  color: var(--color-brand-900);
+}
+
+/* Recompensas e comprovante (voucher) */
+.rk-recompensa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.rk-recompensa[data-estado='vencida'] {
+  background-color: var(--color-surface-muted);
+}
+
+.rk-recompensa h3,
+.rk-recompensa p {
+  margin: 0;
+}
+
+.rk-recompensa__custo {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-recompensa .rk-btn {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+.rk-saldo-bar {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-brand-50);
+  border: 1px solid var(--color-border);
+}
+
+.rk-saldo-bar p {
+  margin: 0;
+}
+
+.rk-voucher {
+  max-width: var(--form-max);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  border: 2px dashed var(--color-brand-700);
+}
+
+.rk-voucher h2 {
+  margin-top: 0;
+}
+
+.rk-voucher__codigo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-brand-50);
+}
+
+.rk-voucher__codigo p {
+  margin: 0;
+}
+
+.rk-voucher__codigo strong {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-item-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.rk-item-card h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-h3);
+}
+
+.rk-item-card p {
+  margin: 0 0 var(--space-1);
+}
+
+.rk-validar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Linha do tempo */
+.rk-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rk-timeline__item {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+.rk-timeline__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-border-control);
+}
+
+.rk-timeline__marcador {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: var(--radius-pill);
+  border: 3px solid var(--color-brand-700);
+  background-color: var(--color-surface);
+}
+
+.rk-timeline__item[data-atual] .rk-timeline__marcador {
+  background-color: var(--color-brand-700);
+}
+
+.rk-timeline__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rk-timeline__atual {
+  color: var(--color-brand-800);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.rk-timeline time {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.rk-detalhes {
+  margin: var(--space-3) 0;
+}
+
+.rk-detalhes summary {
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.rk-grade-2 {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr 1fr;
+}
+
+.rk-selo-demanda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.rk-denuncia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: var(--prose-max);
+}
+
+.rk-denuncia > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.rk-painel__grupo {
+  margin-bottom: var(--space-6);
+}
+
+.rk-painel__grupo > p {
+  margin-bottom: 0;
+}
+
+/* Tabela de dados: rolagem no tablet e vira lista de cartões no celular */
+.rk-tabela {
+  overflow-x: auto;
+}
+
+.rk-filtro {
+  max-width: 320px;
+  margin-bottom: var(--space-4);
+}
+
+.rk-gestor-detalhe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rk-gestor-detalhe > * {
+  margin: 0;
+}
+
+.rk-grade-2--larga {
+  align-items: start;
+}
+
+@media (max-width: 639px) {
+  .rk-grade-2--larga {
+    grid-template-columns: 1fr;
+  }
+
+  .rk-table--cartoes thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .rk-table--cartoes,
+  .rk-table--cartoes tbody,
+  .rk-table--cartoes tr,
+  .rk-table--cartoes td {
+    display: block;
+    width: 100%;
+  }
+
+  .rk-table--cartoes tr {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .rk-table--cartoes td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border: 0;
+    padding: var(--space-1) 0;
+  }
+
+  .rk-table--cartoes td::before {
+    content: attr(data-rotulo);
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+}
+
+.rk-barra-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rk-barra {
+  margin-bottom: var(--space-3);
+}
+
+.rk-barra__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 700;
+}
+
+.rk-barra[data-alerta='true'] .rk-barra__titulo {
+  color: var(--color-warning);
+}
+
+.rk-barra .rk-dica {
+  margin: 0;
+}
+
+.rk-resumo {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .rk-resumo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rk-resumo__item p {
+  margin: 0;
+}
+
+.rk-resumo__valor {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-recolhimento {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.rk-recolhimento__principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .rk-recolhimento {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    align-items: start;
+  }
+
+  .rk-recolhimento > aside {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-4));
+  }
+}
+
+.rk-ponto__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rk-ponto__topo > * {
+  margin: 0;
+}
+
+.rk-card-subtitulo {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-body);
+  font-weight: 800;
+}
+
+.rk-table caption {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.rk-table tbody th {
+  background-color: transparent;
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
+  font-weight: 700;
+}
