@@ -71,7 +71,7 @@ export function CardPonto({ ponto, linkDetalhe = false, acoes, titulo = 'h3' }: 
       <CardContent>
         {inativo ? <p>Este ponto está inativo e não recebe descartes.</p> : null}
 
-        <section aria-label="Horário de funcionamento">
+        <section aria-label={`Horário de funcionamento: ${ponto.nome}`}>
           <h4 className="rk-card-subtitulo">Horário de funcionamento</h4>
           {ponto.horarioFuncionamento.length > 0 ? (
             <ul className="rk-lista-texto">
@@ -88,7 +88,7 @@ export function CardPonto({ ponto, linkDetalhe = false, acoes, titulo = 'h3' }: 
           {linkDetalhe ? null : <p>Horário informativo: confirme com o ponto antes de ir.</p>}
         </section>
 
-        <section aria-label="Materiais aceitos">
+        <section aria-label={`Materiais aceitos: ${ponto.nome}`}>
           <h4 className="rk-card-subtitulo">Materiais aceitos</h4>
           {ponto.materiaisAceitos.length > 0 ? (
             <ul className="rk-lista rk-lista--chips">
@@ -107,7 +107,7 @@ export function CardPonto({ ponto, linkDetalhe = false, acoes, titulo = 'h3' }: 
         </section>
 
         {visaoDoGestor ? (
-          <section aria-label="Capacidade e acumulado" data-testid="capacidade-gestor">
+          <section aria-label={`Capacidade e acumulado: ${ponto.nome}`} data-testid="capacidade-gestor">
             <h4 className="rk-card-subtitulo">Capacidade (visível só para o gestor)</h4>
             <p>Capacidade do ponto: {formatarKg(ponto.capacidadeMaximaKg!)}</p>
             <ul className="rk-lista-texto">

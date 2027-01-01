@@ -12,7 +12,9 @@ Selective waste collection in Belo Horizonte, Brazil: citizens find on a map whe
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
-**Demo:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
+**In-browser demo:** https://maria-brito15.github.io/reciclaki/ (every screen in one guide, one-tap sign-in for each profile)
+
+**Site with a server:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
 
 > Academic project built by a team of seven students. This is a public, code-only copy, without the course documentation or the original history. People, documents and contacts in the sample data are fictional.
 
@@ -20,6 +22,7 @@ Selective waste collection in Belo Horizonte, Brazil: citizens find on a map whe
 
 ## Contents
 
+- [In-browser demo](#in-browser-demo)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
@@ -29,6 +32,21 @@ Selective waste collection in Belo Horizonte, Brazil: citizens find on a map whe
 - [Security](#security)
 - [Tests](#tests)
 - [License](#license)
+
+## In-browser demo
+
+The [demo guide](https://maria-brito15.github.io/reciclaki/demonstracao/) shows the 27 screens by profile. Tapping one signs you in to the right account and opens the feature, with fictional data and a ready-made history.
+
+GitHub Pages only hosts files, so the API runs inside the page itself: the routes, rules, permissions and validation are the ones in this repository. The database is a small substitute that speaks the same protocol as RESTHeart, and the app's test suite also runs on it.
+
+What differs: data and photos stay only in the visitor's browser, sample photos are drawings, and installing the app or using it offline only works on the site with a server.
+
+```bash
+pnpm demo:test    # app tests on the demo database
+pnpm demo:build   # builds the static site into .demo/out
+```
+
+The adaptation code is in [`demo/`](demo). Pushing to `main` publishes the new version.
 
 ## Features
 
@@ -132,6 +150,7 @@ src/
 data/               # database model and sample data
 scripts/            # seed and manager creation
 e2e/                # end-to-end tests
+demo/               # browser-only version
 public/             # icons, service worker and help images
 ```
 

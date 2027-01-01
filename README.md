@@ -12,7 +12,9 @@ Coleta seletiva em Belo Horizonte: o cidadão encontra no mapa onde descartar ca
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
-**Demo:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
+**Demo no navegador:** https://maria-brito15.github.io/reciclaki/ (todas as telas em um guia, entrada com um toque em cada perfil)
+
+**Site com servidor:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
 
 > Projeto acadêmico desenvolvido por uma equipe de sete estudantes. Esta é uma cópia pública só do código, sem a documentação da disciplina e sem o histórico original. Pessoas, documentos e contatos dos dados de exemplo são fictícios.
 
@@ -20,6 +22,7 @@ Coleta seletiva em Belo Horizonte: o cidadão encontra no mapa onde descartar ca
 
 ## Sumário
 
+- [Demonstração no navegador](#demonstração-no-navegador)
 - [Funcionalidades](#funcionalidades)
 - [Tecnologias](#tecnologias)
 - [Como executar](#como-executar)
@@ -29,6 +32,21 @@ Coleta seletiva em Belo Horizonte: o cidadão encontra no mapa onde descartar ca
 - [Segurança](#segurança)
 - [Testes](#testes)
 - [Licença](#licença)
+
+## Demonstração no navegador
+
+O [guia da demonstração](https://maria-brito15.github.io/reciclaki/demonstracao/) mostra as 27 telas por perfil. Tocar em uma já entra na conta certa e abre a função, com dados fictícios e histórico pronto.
+
+O GitHub Pages só hospeda arquivos, então a API roda dentro da própria página: as rotas, as regras, as permissões e as validações são as deste repositório. O banco é um substituto pequeno que responde ao mesmo protocolo do RESTHeart, e a suíte de testes do app também roda sobre ele.
+
+O que muda: os dados e as fotos ficam só no navegador de quem acessa, as fotos de exemplo são desenhos, e instalar o aplicativo ou usar sem internet só funciona no site com servidor.
+
+```bash
+pnpm demo:test    # testes do app sobre o banco da demonstração
+pnpm demo:build   # gera o site estático em .demo/out
+```
+
+O código da adaptação está em [`demo/`](demo). O envio para a `main` publica a nova versão.
 
 ## Funcionalidades
 
@@ -132,6 +150,7 @@ src/
 data/               # modelo do banco e dados de exemplo
 scripts/            # seed e criação de gestor
 e2e/                # testes de ponta a ponta
+demo/               # versão que roda só no navegador
 public/             # ícones, service worker e imagens da ajuda
 ```
 

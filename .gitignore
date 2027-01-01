@@ -26,3 +26,6 @@ src.zip
 
 # Fotos enviadas em desenvolvimento (sem Vercel Blob)
 .uploads/
+
+# Montagem da demonstração
+.demo/
