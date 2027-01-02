@@ -4,10 +4,11 @@ import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { CONTAS } from './contas';
 import { GRUPOS, ROTEIROS } from './funcoes';
+import { EM_INGLES, RAIZ, SUFIXO } from './idioma';
 import { useTroca } from './useTroca';
 
-const CHAVE = 'reciclaki-demo:vistas';
-const BASE = process.env.NEXT_PUBLIC_DEMO_BASE;
+const CHAVE = `reciclaki-demo:vistas${SUFIXO}`;
+const TELAS = `${RAIZ}/telas${EM_INGLES ? '/en' : ''}`;
 const TOTAL = GRUPOS.reduce((n, g) => n + g.funcoes.length, 0);
 
 export function Guia() {
@@ -56,7 +57,7 @@ export function Guia() {
                 >
                   <span className="demo-cartao__tela">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`${BASE}/telas/${f.id}.webp`} alt="" width={360} height={450} loading="lazy" />
+                    <img src={`${TELAS}/${f.id}.webp`} alt="" width={360} height={450} loading="lazy" />
                     {vistas.includes(f.id) ? (
                       <span className="demo-cartao__vista">
                         <Check size={16} aria-hidden="true" /> Vista

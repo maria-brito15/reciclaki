@@ -1,11 +1,13 @@
 // IndexedDB com o mínimo: ler, gravar e apagar tudo.
+import { SUFIXO } from './idioma';
+
 const LOJAS = ['dados', 'fotos'] as const;
 type Loja = (typeof LOJAS)[number];
 let aberto: Promise<IDBDatabase> | undefined;
 
 function abrir(): Promise<IDBDatabase> {
   aberto ??= new Promise((resolver, rejeitar) => {
-    const pedido = indexedDB.open('reciclaki-demonstracao', 1);
+    const pedido = indexedDB.open(`reciclaki-demonstracao${SUFIXO}`, 1);
 
     pedido.onupgradeneeded = () => LOJAS.forEach((loja) => pedido.result.createObjectStore(loja));
     pedido.onsuccess = () => resolver(pedido.result);

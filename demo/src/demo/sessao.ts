@@ -1,6 +1,7 @@
 import { NOME_COOKIE_SESSAO } from '@/lib/auth';
+import { SUFIXO } from './idioma';
 
-const CHAVE = 'reciclaki-demo:sessao';
+const CHAVE = `reciclaki-demo:sessao${SUFIXO}`;
 
 export const lerCookies = (): Record<string, string> => {
   const token = localStorage.getItem(CHAVE);

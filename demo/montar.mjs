@@ -5,11 +5,18 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lerDicionario, traduzir } from './idiomas/traduzir.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const alvo = join(raiz, '.demo');
 const base = process.env.DEMO_BASE ?? '/reciclaki';
-const env = { ...process.env, NEXT_PUBLIC_DEMO_BASE: base, NEXT_TELEMETRY_DISABLED: '1' };
+const env = {
+  ...process.env,
+  NEXT_PUBLIC_DEMO_RAIZ: base,
+  NEXT_PUBLIC_DEMO_BASE: base,
+  NEXT_PUBLIC_DEMO_IDIOMA: 'pt',
+  NEXT_TELEMETRY_DISABLED: '1',
+};
 const no = (...partes) => join(alvo, ...partes);
 const ler = (arquivo) => readFileSync(no(arquivo), 'utf8');
 const executar = (cwd, ...args) => execFileSync('pnpm', ['exec', ...args], { cwd, stdio: 'inherit', env });
@@ -230,5 +237,90 @@ trocar(
 );
 
 executar(alvo, 'next', 'build');
+renameSync(no('out'), no('out-pt'));
+
+// Versão em inglês, em /en: os mesmos arquivos com os textos trocados e dados só dela.
+const emIngles = `${base}/en`;
+const fonte = arquivos(no('src')).filter((a) => /\.tsx?$/.test(a));
+
+traduzir(
+  // Ficam de fora os arquivos cujos textos nunca chegam à tela: modelos, banco, configuração e cookies.
+  fonte.filter((a) => !/[\\/](models[\\/].*|lib[\\/](restheart|config|auth)\.ts|demo[\\/](banco|blob|next-server|rotas)\.ts)$/.test(a)),
+  lerDicionario(join(raiz, 'demo/idiomas/en.txt')),
+  [
+    /^$/,
+    /^(rk-|var\(--|Set-Cookie|Content-Type|ErroApp|ApiErro|&copy;|\{0\}-peso-erro)/,
+    /ilegível após|, mas a atualização não/, // falhas internas, só para o registro
+  ],
+);
+
+// Palavras soltas, sem acento nem maiúscula, que o tradutor não distingue de valores internos.
+const CONTAGENS = {
+  "'ponto' : 'pontos'": "'point' : 'points'",
+  "'entrega' : 'entregas'": "'delivery' : 'deliveries'",
+  "'recolhimento' : 'recolhimentos'": "'pickup' : 'pickups'",
+  "'descarte' : 'descartes'": "'drop-off' : 'drop-offs'",
+  "['descarte', 'descartes']": "['drop-off', 'drop-offs']",
+  "['item', 'itens']": "['item', 'items']",
+};
+
+for (const arquivo of fonte) {
+  const original = readFileSync(arquivo, 'utf8');
+  const texto = Object.entries({ ...CONTAGENS, "'pt-BR'": "'en-GB'", '"pt-BR"': '"en-GB"' })
+    .reduce((t, [de, para]) => t.replaceAll(de, para), original)
+    .replace(new RegExp(`(['"\`])${base}/(?!fotos/)`, 'g'), `$1${emIngles}/`);
+  const esquecida = /=== 1 \? '([a-zà-ú]+)' : '\1s'/.exec(texto.replace(/'(point|pickup|drop-off|report|suggestion)' : '\1s'/g, ''));
+
+  if (esquecida) throw new Error(`[demo] contagem sem tradução em ${arquivo}: ${esquecida[0]}`);
+  if (texto !== original) writeFileSync(arquivo, texto);
+}
+trocar('src/lib/fetcher.ts', [`slice(${base.length})`, `slice(${emIngles.length})`]);
+trocar('src/demo/Faixa.tsx', ["lang={EM_INGLES ? 'en-GB'", "lang={EM_INGLES ? 'pt-BR'"]);
+trocar('src/lib/navegacao.ts', ["case 'Reciclar'", 'case "Recycle"'], ["case 'Impacto'", 'case "Impact"'], ["case 'Perfil'", 'case "Profile"']);
+for (const nome of ['CardPonto', 'MarcadorPonto']) {
+  trocar(`src/components/mapa/${nome}.tsx`, ['>a {formatarDistancia(ponto.distanciaMetros)}<', '>{formatarDistancia(ponto.distanciaMetros)} away<']);
+}
+trocar('src/components/institucional/Lixeiras.tsx', ['{atual.feminina}.', '{atual.feminina} bin.'], ["feminina: 'azul'", "feminina: 'blue'"], ["feminina: 'vermelha'", "feminina: 'red'"], ["feminina: 'amarela'", "feminina: 'yellow'"], ["feminina: 'verde'", "feminina: 'green'"]);
+trocar(
+  'src/components/comum/Lixeira.tsx',
+  ...Object.entries({ azul: 'blue', vermelha: 'red', verde: 'green', amarela: 'yellow', marrom: 'brown', laranja: 'orange', preta: 'black', branca: 'white', roxa: 'purple', cinza: 'gray' })
+    .map(([de, para]) => [`nome: '${de}'`, `nome: '${para}'`]),
+);
+trocar('src/components/pontos/SelecaoMateriais.tsx', ["'sim'", "'yes'"]);
+trocar('src/components/institucional/NumerosAoVivo.tsx', ["'carregando'", "'loading'"]);
+trocar('src/components/catador/peso.ts', ["replace('.', ',')", "replace(',', '.')"]);
+trocar('src/lib/busca.ts', ["  'por',\n", "  'por',\n  'the',\n  'of',\n  'and',\n  'an',\n  'to',\n  'my',\n"]);
+
+const textosDosDados = lerDicionario(join(raiz, 'demo/idiomas/dados-en.txt'));
+const dados = JSON.parse(ler('src/demo/dados.json'));
+
+/** Os relatos gerados trazem o bairro no fim: "Caçamba transbordando há dias. (Centro)". */
+function emInglesODado(texto) {
+  const [, frase, bairro] = /^(.*?\.)( \([^)]+\))?$/.exec(texto) ?? [null, texto, ''];
+
+  if (!textosDosDados.has(frase)) throw new Error(`[demo] dado de exemplo sem tradução: ${texto}`);
+
+  return (textosDosDados.get(frase) ?? frase) + (bairro ?? '');
+}
+
+for (const m of dados.colecoes.tiposMateriais) {
+  m.nome = emInglesODado(m.nome);
+  m.instrucoesSeparacao = emInglesODado(m.instrucoesSeparacao);
+  m.palavrasChave = m.palavrasChave.flatMap((p) => emInglesODado(p).split(' | '));
+}
+
+for (const nome of ['recompensas', 'denuncias', 'sugestoesPontos']) {
+  for (const d of dados.colecoes[nome]) d.descricao = emInglesODado(d.descricao);
+}
+
+for (const p of dados.colecoes.pontosColeta) p.nome = textosDosDados.get(p.nome) ?? p.nome;
+writeFileSync(no('src/demo/dados.json'), JSON.stringify(dados));
+
+Object.assign(env, { NEXT_PUBLIC_DEMO_BASE: emIngles, NEXT_PUBLIC_DEMO_IDIOMA: 'en' });
+executar(alvo, 'next', 'build');
+// As fotos e as miniaturas são lidas da raiz, sem cópia.
+for (const pasta of ['telas', 'fotos']) rmSync(no('out', pasta), { recursive: true });
+renameSync(no('out'), no('out-pt/en'));
+renameSync(no('out-pt'), no('out'));
 writeFileSync(no('out/.nojekyll'), '');
 console.log('[demo] pronto em .demo/out');

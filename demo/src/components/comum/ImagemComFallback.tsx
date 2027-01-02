@@ -29,7 +29,7 @@ export function ImagemComFallback({
   const [endereco, setEndereco] = useState<string | null>(
     enviada
       ? null
-      : `${process.env.NEXT_PUBLIC_DEMO_BASE}/fotos/${cenaDeExemplo(src.split('/').pop() ?? '')}.webp`,
+      : `${process.env.NEXT_PUBLIC_DEMO_RAIZ}/fotos/${cenaDeExemplo(src.split('/').pop() ?? '')}.webp`,
   );
   const [quebrada, setQuebrada] = useState(false);
 

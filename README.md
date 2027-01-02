@@ -12,7 +12,7 @@ Coleta seletiva em Belo Horizonte: o cidadão encontra no mapa onde descartar ca
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
-**Demo no navegador:** https://maria-brito15.github.io/reciclaki/ (todas as telas em um guia, entrada com um toque em cada perfil)
+**Demo no navegador:** https://maria-brito15.github.io/reciclaki/ · [em inglês](https://maria-brito15.github.io/reciclaki/en/) (todas as telas em um guia, entrada com um toque em cada perfil)
 
 **Site com servidor:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
 
@@ -45,6 +45,8 @@ O que muda: os dados e as fotos ficam só no navegador de quem acessa, as fotos 
 pnpm demo:test    # testes do app sobre o banco da demonstração
 pnpm demo:build   # gera o site estático em .demo/out
 ```
+
+A demonstração existe em português e em inglês, cada uma com os seus dados. A tradução é feita na montagem, a partir de [`demo/idiomas/en.txt`](demo/idiomas/en.txt), e a montagem para se algum texto de tela ficar sem tradução. O site com servidor continua só em português.
 
 O código da adaptação está em [`demo/`](demo). O envio para a `main` publica a nova versão.
 

@@ -1,11 +1,12 @@
 import { COLECOES } from '@/models';
 import { apagarTudo, gravar, ler } from './armazem';
 import { BancoDaDemonstracao, type Colecoes, type Doc } from './banco';
+import { SUFIXO } from './idioma';
 
 // Aumente quando os dados de exemplo mudarem de formato: quem já visitou recomeça do zero.
 const VERSAO = 1;
 const CHAVE = `colecoes-v${VERSAO}`;
-const MARCA = 'reciclaki-demo:marca';
+const MARCA = `reciclaki-demo:marca${SUFIXO}`;
 
 let pronto: Promise<BancoDaDemonstracao> | undefined;
 let marca: string | null = null;

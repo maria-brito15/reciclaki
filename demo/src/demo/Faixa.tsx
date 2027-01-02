@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { LayoutGrid } from 'lucide-react';
 import { CONTAS } from './contas';
 import type { Quem } from './funcoes';
+import { EM_INGLES, RAIZ } from './idioma';
 import { useTroca } from './useTroca';
 
 const OPCOES: { quem: Quem; rotulo: string; inicio: string }[] = [
@@ -14,6 +15,15 @@ const OPCOES: { quem: Quem; rotulo: string; inicio: string }[] = [
     inicio: CONTAS[quem].inicio,
   })),
 ];
+
+const BASE = process.env.NEXT_PUBLIC_DEMO_BASE ?? '';
+const OUTRO_IDIOMA = EM_INGLES ? RAIZ : `${RAIZ}/en`;
+
+/** Mesma tela no outro idioma. O detalhe de um registro volta para a lista: os dados são separados. */
+function trocarIdioma(e: React.MouseEvent) {
+  e.preventDefault();
+  location.assign(OUTRO_IDIOMA + location.pathname.slice(BASE.length).replace(/\/ver\/$/, '/').replace(/^\/pontos\/$/, '/mapa/'));
+}
 
 export function Faixa() {
   const { quem, abrindo, abrir } = useTroca();
@@ -43,6 +53,14 @@ export function Faixa() {
           <LayoutGrid size={18} aria-hidden="true" />
           Ver todas as funções
         </Link>
+        <a
+          href={`${OUTRO_IDIOMA}/`}
+          lang={EM_INGLES ? 'pt-BR' : 'en'}
+          className="demo-faixa__guia"
+          onClick={trocarIdioma}
+        >
+          English
+        </a>
       </div>
     </aside>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { SUFIXO } from './idioma';
 import { esquecerSessao } from './sessao';
 
 export function Recomecar() {
@@ -14,7 +15,7 @@ export function Recomecar() {
 
     await apagarBanco();
     esquecerSessao();
-    localStorage.removeItem('reciclaki-demo:vistas');
+    localStorage.removeItem(`reciclaki-demo:vistas${SUFIXO}`);
     location.reload();
   }
 

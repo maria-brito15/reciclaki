@@ -4,8 +4,9 @@ import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 
+// Com DEMO_URL terminando em /en, as miniaturas vão para demo/public/telas/en.
 const url = process.env.DEMO_URL ?? 'http://127.0.0.1:3300/reciclaki';
-const pasta = new URL('public/telas/', import.meta.url).pathname;
+const pasta = new URL(url.endsWith('/en') ? 'public/telas/en/' : 'public/telas/', import.meta.url).pathname;
 const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM });
 const pagina = await navegador.newPage({ viewport: { width: 400, height: 900 }, deviceScaleFactor: 1 });
 let erros = 0;

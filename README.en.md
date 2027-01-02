@@ -12,7 +12,7 @@ Selective waste collection in Belo Horizonte, Brazil: citizens find on a map whe
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
-**In-browser demo:** https://maria-brito15.github.io/reciclaki/ (every screen in one guide, one-tap sign-in for each profile)
+**In-browser demo:** https://maria-brito15.github.io/reciclaki/en/ · [in Portuguese](https://maria-brito15.github.io/reciclaki/) (every screen in one guide, one-tap sign-in for each profile)
 
 **Site with a server:** https://plf-es-2026-2-ti2-7587100-reciclaki.vercel.app
 
@@ -35,7 +35,7 @@ Selective waste collection in Belo Horizonte, Brazil: citizens find on a map whe
 
 ## In-browser demo
 
-The [demo guide](https://maria-brito15.github.io/reciclaki/demonstracao/) shows the 27 screens by profile. Tapping one signs you in to the right account and opens the feature, with fictional data and a ready-made history.
+The [demo guide](https://maria-brito15.github.io/reciclaki/en/demonstracao/) shows the 27 screens by profile. Tapping one signs you in to the right account and opens the feature, with fictional data and a ready-made history.
 
 GitHub Pages only hosts files, so the API runs inside the page itself: the routes, rules, permissions and validation are the ones in this repository. The database is a small substitute that speaks the same protocol as RESTHeart, and the app's test suite also runs on it.
 
@@ -45,6 +45,8 @@ What differs: data and photos stay only in the visitor's browser, sample photos 
 pnpm demo:test    # app tests on the demo database
 pnpm demo:build   # builds the static site into .demo/out
 ```
+
+The demo exists in English and in Portuguese, each with its own data. The translation happens at build time, from [`demo/idiomas/en.txt`](demo/idiomas/en.txt), and the build stops if a screen text has no translation. The site with a server is in Portuguese only.
 
 The adaptation code is in [`demo/`](demo). Pushing to `main` publishes the new version.
 

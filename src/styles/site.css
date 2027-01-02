@@ -101,6 +101,7 @@
 
 /* Denúncia */
 .rk-faixa-rua { background: var(--color-accent-500); color: var(--color-text); }
+.rk-faixa-rua .rk-btn--contorno { border-color: currentColor; color: var(--color-text); }
 .rk-faixa-rua .rk-container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding-top: 48px; padding-bottom: 48px; }
 .rk-faixa-rua h2 { margin: 0 0 8px; }
 .rk-faixa-rua p { margin: 0; font-size: 1.1875rem; }
